@@ -1,0 +1,534 @@
+# DERIVED TEXT FOR REVIEW ONLY. The marked assignment is intentionally incomplete.
+# The omitted values are required by the original checks. Do not execute this excerpt.
+"""Reproducible offline generation and V3 split preparation. No model imports.
+
+Upstream generator files remain unmodified with their licenses. Only audited
+definitions are loaded; CLI/main blocks and custom imports are never executed.
+"""
+import argparse
+import ast
+import builtins
+import csv
+import hashlib
+import io
+import json
+import re
+import sqlite3
+import sys
+import tempfile
+from collections import Counter, defaultdict
+from contextlib import closing
+from ctypes import c_int, c_uint
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+import idna
+from common import compatible, digest, normalize, write_json, write_jsonl
+from prepare_v3 import TRAIN, EVALUATED, QUARANTINED, MANUAL, group_key
+
+ROOT = Path(__file__).resolve().parent
+ROLES = ("train", "dev", "policy_validation", "locked_holdout")
+SEED = 20261015
+AUDITED = {
+    "bader/suppobox/dga.py": "5e2baed53c5b9777298bc1a9f6d118486d3819e21f214dd3572dcf1609154849",
+    "bader/gozi/dga.py": "924ed021ecca9f090ec5854ab4ac3033c8cf44a3dbc5cc9d9b8c0035a3505373",
+    "bader/dnschanger/dga.py": "33a0f3afaab9fd5a42ee11215c225bf8a97db1286f15ec7ed7367891207a74eb",
+    "collection/dgacollection/Cryptolocker.py": "2fdbc9fd6a7b372f5bbc09b1a8854183a7edbb797e24c8a875168edd30a3654b",
+}
+
+
+def stable(value):
+    return hashlib.sha256(f"{SEED}|{value}".encode()).hexdigest()
+
+
+def hash_role(group):
+    bucket = int(stable(group)[:8], 16) % 10000
+    return "train" if bucket < 7000 else "dev" if bucket < 8000 else (
+        "policy_validation" if bucket < 9000 else "locked_holdout")
+
+
+def gozi_role(date):
+    return "train" if date.year <= 2022 else "dev" if date.year <= 2024 else (
+        "policy_validation" if date.year <= 2026 else "locked_holdout")
+
+
+def crypto_role(date):
+    return "train" if date.month <= 8 else "dev" if date.month == 9 else (
+        "policy_validation" if date.month <= 11 else "locked_holdout")
+
+
+class PSL:
+    """Pinned ICANN+PRIVATE rules, wildcard/exception handling, IDNA canonicalization."""
+    def __init__(self, text):
+        self.exact, self.wildcard, self.exception = set(), set(), set()
+        for raw in text.splitlines():
+            line = raw.strip()
+            if not line or line.startswith("//"):
+                continue
+            rule = line.split()[0]
+            destination = self.exception if rule.startswith("!") else (
+                self.wildcard if rule.startswith("*.") else self.exact)
+            rule = rule[1:] if rule.startswith("!") else rule[2:] if rule.startswith("*.") else rule
+            destination.add(self.canonical(rule))
+
+    @staticmethod
+    def canonical(domain):
+        return ".".join(label.lower() if label.isascii() else
+                        idna.encode(label.lower()).decode("ascii") for label in domain.split("."))
+
+    def parts(self, domain):
+        if not domain or domain.startswith(".") or ".." in domain:
+            return None, None
+        domain = self.canonical(domain.rstrip("."))
+        labels = domain.split(".")
+        length = 1
+        for i in range(len(labels)):
+            suffix = ".".join(labels[i:])
+            if suffix in self.exception:
+                length = len(labels) - i - 1
+                break
+            if suffix in self.exact:
+                length = max(length, len(labels) - i)
+            if i > 0 and suffix in self.wildcard:
+                length = max(length, len(labels) - i + 1)
+        if len(labels) <= length:
+            return None, None
+        return ".".join(labels[-length - 1:]), ".".join(labels[:-length])
+
+    def registrable(self, domain):
+        return self.parts(domain)[0]
+
+
+def audited_namespace(sources, relative):
+    if relative not in AUDITED:
+        raise ValueError("Generator is not in the audited allowlist")
+    path = sources / relative
+    if digest(path) != AUDITED[relative]:
+        raise ValueError("Unreviewed generator revision: " + relative)
+    parent = path.parent.resolve()
+
+    def read_only_wordlist(filename, mode="r", **kwargs):
+        candidate = (parent / filename).resolve()
+        allowed = {"words1.txt", "words2.txt", "words3.txt"} if "suppobox" in relative else {
+            "gpl", "luther", "rfc4343"}
+        if candidate.parent != parent or candidate.name not in allowed or mode != "r":
+            raise ValueError("Generator may only read pinned wordlists")
+        return builtins.open(candidate, "r", encoding="utf-8")
+
+    output = []
+    namespace = {"datetime": datetime, "c_uint": c_uint, "c_int": c_int,
+                 "DGAMalware": object, "open": read_only_wordlist,
+                 "print": lambda value: output.append(value), "__name__": "audited_offline"}
+    selected = []
+    for node in ast.parse(path.read_text(encoding="utf-8")).body:
+        if isinstance(node, (ast.FunctionDef, ast.ClassDef)):
+            selected.append(node)
+        elif isinstance(node, ast.Assign):
+            ast.literal_eval(node.value)  # Only literal constant assignments outside definitions.
+            selected.append(node)
+        elif isinstance(node, (ast.Import, ast.ImportFrom, ast.If, ast.Expr)):
+            continue  # No upstream CLI, import, or top-level side effects.
+        else:
+            raise ValueError("Unexpected top-level generator statement")
+    exec(compile(ast.Module(body=selected, type_ignores=[]), str(path), "exec"), namespace)
+    namespace["captured_output"] = output
+    return namespace
+
+
+def validate_psl_vectors(sources, psl):
+    tested = 0
+    for line in (sources / "psl/tests/test_psl.txt").read_text(encoding="utf-8").splitlines():
+        if not line.startswith("checkPublicSuffix("):
+            continue
+        match = re.fullmatch(r"checkPublicSuffix\((null|'[^']*'), (null|'[^']*')\);", line)
+        if not match:
+            raise ValueError("Unexpected upstream PSL test syntax")
+        domain, expected = [None if x == "null" else x[1:-1] for x in match.groups()]
+        if expected:
+            expected = psl.canonical(expected)
+        if psl.registrable(domain) != expected:
+            raise ValueError("Upstream PSL vector failed: " + line)
+        tested += 1
+    return tested
+
+
+def generated_rows(sources):
+    suppo = audited_namespace(sources, "bader/suppobox/dga.py")
+    gozi = audited_namespace(sources, "bader/gozi/dga.py")
+    dns = audited_namespace(sources, "bader/dnschanger/dga.py")
+    crypto = audited_namespace(sources, "collection/dgacollection/Cryptolocker.py")
+    vector_date = datetime(2013, 12, 19)
+    vector = crypto["Cryptolocker"].domainsFor(vector_date)
+    expected = <four known-answer values withheld>
+    if len(vector) != 1000 or not expected.issubset(vector):
+        raise ValueError("CryptoLocker upstream known-answer vectors failed")
+    base_seed = (int(datetime(2026, 1, 1, tzinfo=timezone.utc).timestamp()) >> 9) // 32768 * 32768
+    for variant in (1, 2, 3):
+        for start in range(0, 32768, 85):
+            output = suppo["captured_output"]
+            output.clear()
+            timestamp = (base_seed + start) * 512
+            suppo["generate_domains"](timestamp, variant)
+            if len(output) != 85:
+                raise ValueError("Suppobox generation count changed")
+            family = f"suppobox_{variant}"
+            group = f"suppobox:{variant}:state_block:{start // 85}"
+            for offset, domain in enumerate(output):
+                if start + offset >= 32768:
+                    continue  # Last invocation wraps; states already generated at start.
+                yield {"domain": domain, "family": family, "kind": "dictionary",
+                    "source_id": f"bader_suppobox_{variant}", "generation_group_id": group,
+                    "split": hash_role(group), "parameters": {"timestamp_utc": timestamp,
+                        "initial_seed": base_seed + start, "offset": offset,
+                        "effective_state_mod32768": start + offset, "wordlist": f"words{variant}.txt"}}
+    base = datetime(2015, 1, 1)
+    end = datetime(2029, 1, 1)
+    for variant in ("gpl", "luther", "rfc4343"):
+        divisor = gozi["seeds"][variant]["div"]
+        bucket = 0
+        while (date := base + timedelta(days=bucket * divisor)) < end:
+            values = list(gozi["dga"](date, variant))
+            if len(values) != 12:
+                raise ValueError("Gozi generation count changed")
+            group = f"gozi:{variant}:time_bucket:{bucket}"
+            for index, domain in enumerate(values):
+                yield {"domain": domain, "family": f"gozi_{variant}", "kind": "dictionary",
+                    "source_id": f"bader_gozi_{variant}", "generation_group_id": group,
+                    "split": gozi_role(date), "parameters": {"date": date.strftime("%Y-%m-%d"),
+                        "days_divisor": divisor, "time_bucket": bucket, "index": index,
+                        "initial_seed_u32": ((1 << 16) + bucket - 306607824) & 0xFFFFFFFF,
+                        "wordlist": variant}}
+            bucket += 1
+    for i in range(15000):
+        seed = int(stable(f"alureon_seed:{i}")[:8], 16)
+        generator = dns["Rand"]()
+        generator.srand(seed)
+        group = f"dnschanger:seed_u32:{seed}"
+        for index in range(5):
+            yield {"domain": dns["dga"](generator), "family": "alureon", "kind": "character",
+                "source_id": "bader_dnschanger", "generation_group_id": group, "split": hash_role(group),
+                "parameters": {"seed_u32": seed, "index": index, "seed_basis": "predeclared synthetic input"}}
+    date = datetime(2026, 1, 1)
+    while date.year == 2026:
+        group = "cryptolocker:date:" + date.strftime("%Y-%m-%d")
+        for index, domain in enumerate(crypto["Cryptolocker"].domainsFor(date)):
+            yield {"domain": domain, "family": "cryptolocker", "kind": "character",
+                "source_id": "pchaigno_cryptolocker_advanced", "generation_group_id": group,
+                "split": crypto_role(date), "parameters": {"date": date.strftime("%Y-%m-%d"),
+                    "index": index, "effective_seed_year": date.year + index,
+                    "variant": "advanced", "date_basis": "predeclared offline input, not observed traffic"}}
+        date += timedelta(days=1)
+
+
+def valid_hostname(domain, contract):
+    return compatible(domain, contract) and all(
+        re.fullmatch(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?", label) for label in domain.split("."))
+
+
+def freeze_sources(sources, preflight):
+    manifest = json.loads((sources / "source_manifest.json").read_text(encoding="utf-8"))
+    for relative, item in manifest["files"].items():
+        if digest(sources / relative) != item["sha256"]:
+            raise ValueError("Changed raw source: " + relative)
+    checksums = json.loads((preflight / "checksums.json").read_text())
+    for relative, expected in checksums.items():
+        if digest(preflight / relative) != expected:
+            raise ValueError("Changed preflight artifact")
+    return manifest
+
+
+def historical_sets(db, psl, forbidden_only=False):
+    where = " WHERE (flags & 14) != 0" if forbidden_only else ""
+    domains = {r[0] for r in db.execute("SELECT name FROM domains" + where)}
+    host = {r[0] for r in db.execute("SELECT name FROM host_groups" + where)}
+    reg, sig = set(), set()
+    for domain in domains:
+        a, b = psl.parts(domain)
+        if a:
+            reg.add(a)
+            sig.add(b)
+    return domains, host, reg, sig
+
+
+def intersects(domain, psl, blocked):
+    reg, sig = psl.parts(domain)
+    return (domain in blocked[0] or group_key(domain) in blocked[1] or
+            reg in blocked[2] or sig in blocked[3])
+
+
+def verify_split_rows(splits, psl):
+    owners = [dict() for _ in range(5)]
+    labels = [dict() for _ in range(4)]
+    for role, rows in splits.items():
+        exact = set()
+        for row in rows:
+            domain = row["domain"]
+            if domain in exact:
+                raise ValueError("Duplicate full domain in " + role)
+            exact.add(domain)
+            reg, sig = psl.parts(domain)
+            if not reg:
+                raise ValueError("No registrable domain")
+            keys = (domain, group_key(domain), reg, sig, row.get("generation_group_id"))
+            for index, key in enumerate(keys):
+                if key is None:
+                    continue  # Legacy replay generation metadata explicitly unknown.
+                if key in owners[index] and owners[index][key] != role:
+                    raise ValueError(f"Cross-split leakage at dimension {index}")
+                owners[index][key] = role
+                if index < 4:
+                    if key in labels[index] and labels[index][key] != row["label"]:
+                        raise ValueError(f"Cross-label alias at dimension {index}")
+                    labels[index][key] = row["label"]
+            if row["label"] not in (0, 1) or (row["label"] == 1 and row["kind"] not in ("dictionary", "character")):
+                raise ValueError("Invalid label/kind")
+    return {"exact_domain": True, "host_without_final_suffix": True, "registrable_domain": True,
+            "host_without_psl_suffix": True, "known_generation_group": True,
+            "unknown_legacy_generation_groups": "not verified", "unseen_words": "not claimed",
+            "negative_collection_date_independence": "not claimed: one pinned snapshot"}
+
+
+def prepare(sources, preflight, output):
+    output = output.resolve()
+    if not output.is_relative_to(ROOT / "data") or output.exists():
+        raise ValueError("Choose a new child of dga-training/data")
+    source_manifest = freeze_sources(sources, preflight)
+    draft = json.loads((preflight / "experiment_draft.json").read_text())
+    contract = draft["encoder"]
+    psl = PSL((sources / "psl/public_suffix_list.dat").read_text(encoding="utf-8"))
+    psl_vectors = validate_psl_vectors(sources, psl)
+    protocol = {"seed": SEED, "psl_includes_private": True,
+        "fresh_positive_cap_per_family": {"train": 6000, "dev": 1200, "policy_validation": 1200, "locked_holdout": 1200},
+        "evaluation_negative_rows": 15000, "train_negatives": "same count as fresh positive train rows",
+        "positive_groups": {"suppobox": "canonical mod32768 state blocks of 85, hash 70/10/10/10",
+            "gozi": "real floor-days/divisor bucket; train 2015-2022, dev 2023-2024, policy 2025-2026, holdout 2027-2028",
+            "alureon": "15000 predeclared u32 seeds, 5 outputs/seed; group hash 70/10/10/10",
+            "cryptolocker": "2026 daily groups; train Jan-Aug, dev Sep, policy Oct-Nov, holdout Dec"},
+        "negative_groups": "PSL registrable domain hash 70/10/10/10, stratified over five rank bands",
+        "legacy_replay": "V2 train only, minus known evaluated/quarantine/manual groups including PSL aliases",
+        "selection": "deterministic SHA-256 order, no inference or scores",
+        "minimum_eval_each_family": 500, "minimum_eval_negatives": 15000,
+        "training_started": False, "deployment_allowed": False}
+    output.mkdir(parents=True, exist_ok=False)
+    write_json(output / "data_protocol.json", protocol)  # Freeze before generation, not after scoring.
+    stats = Counter()
+    audit = {"audited_generator_sha256": AUDITED, "reviewed_by": "current assistant, full source read before execution",
+        "loaded": "definitions/literal constants only; upstream imports and main blocks excluded",
+        "wordlist_access": "read-only, explicit filenames inside each pinned source directory",
+        "network": "Python socket/subprocess audit events denied during generation and build",
+        "cryptolocker_known_answer_count": 4, "psl_upstream_vectors": psl_vectors,
+        "code_license": {"bader": "upstream GPL v2 text retained", "collection": "upstream MIT retained", "psl": "MPL-2.0 retained"}}
+    write_json(output / "source_audit.json", audit)
+
+    def offline(event, args):
+        if event.startswith("socket.") or event in ("subprocess.Popen", "os.system"):
+            raise RuntimeError("Network/process execution disabled for offline V3 build")
+    sys.addaudithook(offline)
+    ledger = preflight / "historical_exclusions.sqlite"
+    with closing(sqlite3.connect("file:" + ledger.resolve().as_posix() + "?mode=ro", uri=True)) as old:
+        blocked = historical_sets(old, psl)
+        forbidden = historical_sets(old, psl, forbidden_only=True)
+    splits = {role: [] for role in ROLES}
+    with tempfile.TemporaryDirectory(prefix="hcriffin-v3-pool-") as temp:
+        with closing(sqlite3.connect(Path(temp) / "pool.sqlite")) as db:
+            db.execute("CREATE TABLE positive (domain TEXT, reg TEXT, sig TEXT, host TEXT, family TEXT, role TEXT, group_id TEXT, ordering TEXT, payload TEXT)")
+            batch = []
+            for row in generated_rows(sources):
+                stats["positive_generated"] += 1
+                domain = normalize(row["domain"])
+                if not valid_hostname(domain, contract):
+                    stats["positive_incompatible"] += 1
+                    continue
+                reg, sig = psl.parts(domain)
+                if not reg or intersects(domain, psl, blocked):
+                    stats["positive_historical_or_no_registrable"] += 1
+                    continue
+                row.update(domain=domain, label=1, origin="new_generation",
+                           registrable_domain=reg, host_without_psl_suffix=sig,
+                           label_basis="pinned audited offline DGA implementation, not observed malware traffic")
+                batch.append((domain, reg, sig, group_key(domain), row["family"], row["split"],
+                    row["generation_group_id"], stable(domain + "|" + row["generation_group_id"]), json.dumps(row)))
+                if len(batch) >= 1000:
+                    db.executemany("INSERT INTO positive VALUES (?,?,?,?,?,?,?,?,?)", batch)
+                    batch.clear()
+            db.executemany("INSERT INTO positive VALUES (?,?,?,?,?,?,?,?,?)", batch)
+            db.commit()
+            print(json.dumps({"phase": "generated", "counts": dict(stats)}), flush=True)
+            db.execute("CREATE INDEX pos_sig ON positive(sig)")
+            db.execute("CREATE INDEX pos_reg ON positive(reg)")
+            db.execute("CREATE INDEX pos_host ON positive(host)")
+            pos_sig = {r[0] for r in db.execute("SELECT DISTINCT sig FROM positive")}
+            bad_sig = set()
+            db.execute("CREATE TABLE negative (domain TEXT, reg TEXT, sig TEXT, host TEXT, role TEXT, band INTEGER, rank INTEGER, ordering TEXT)")
+            batch = []
+            with (sources / "tranco/top-1m.csv").open(encoding="utf-8-sig", newline="") as stream:
+                for line, values in enumerate(csv.reader(stream), 1):
+                    if len(values) != 2 or not values[0].isdigit() or int(values[0]) != line:
+                        raise ValueError("Unexpected or duplicate Tranco rank")
+                    stats["negative_raw"] += 1
+                    rank = int(values[0])
+                    domain = normalize(values[1])
+                    if not valid_hostname(domain, contract):
+                        stats["negative_incompatible"] += 1
+                        continue
+                    reg, sig = psl.parts(domain)
+                    if sig in pos_sig:
+                        bad_sig.add(sig)
+                    if not reg or intersects(domain, psl, blocked):
+                        stats["negative_historical_or_no_registrable"] += 1
+                        continue
+                    batch.append((domain, reg, sig, group_key(domain), hash_role("negative_reg:" + reg),
+                                  min(5, (rank - 1) // 200000 + 1), rank, stable(domain)))
+                    if len(batch) >= 2000:
+                        db.executemany("INSERT INTO negative VALUES (?,?,?,?,?,?,?,?)", batch)
+                        batch.clear()
+            if stats["negative_raw"] != 1_000_000:
+                raise ValueError("Pinned list does not contain one million ranks")
+            db.executemany("INSERT INTO negative VALUES (?,?,?,?,?,?,?,?)", batch)
+            for key in ("sig", "reg", "host"):
+                bad = {r[0] for r in db.execute(f"SELECT {key} FROM positive GROUP BY {key} "
+                    "HAVING count(DISTINCT role)>1 OR count(DISTINCT family)>1")}
+                if key == "sig":
+                    bad_sig.update(bad)
+                else:
+                    for value in bad:
+                        bad_sig.update(r[0] for r in db.execute(f"SELECT sig FROM positive WHERE {key}=?", (value,)))
+            db.execute("CREATE TABLE bad_sig (sig TEXT PRIMARY KEY)")
+            db.executemany("INSERT INTO bad_sig VALUES (?)", ((s,) for s in bad_sig))
+            stats["quarantined_positive_signatures"] = len(bad_sig)
+            write_jsonl(output / "quarantine_signatures.jsonl", ({"host_without_psl_suffix": s,
+                "reason": "cross_label_or_cross_family_or_cross_split"} for s in sorted(bad_sig)))
+            families = sorted({r[0] for r in db.execute("SELECT DISTINCT family FROM positive")})
+            selected_sig, selected_reg, selected_host = set(), set(), set()
+            for role in ROLES:
+                for family in families:
+                    cap = protocol["fresh_positive_cap_per_family"][role]
+                    n = 0
+                    query = "SELECT payload,reg,sig,host FROM positive WHERE role=? AND family=? "
+                    query += "AND sig NOT IN (SELECT sig FROM bad_sig) ORDER BY ordering"
+                    for payload, reg, sig, host in db.execute(query, (role, family)):
+                        if sig in selected_sig or reg in selected_reg or host in selected_host:
+                            stats["positive_duplicate_or_alias"] += 1
+                            continue
+                        splits[role].append(json.loads(payload))
+                        selected_sig.add(sig); selected_reg.add(reg); selected_host.add(host)
+                        n += 1
+                        if n == cap:
+                            break
+            db.execute("CREATE INDEX neg_role_band ON negative(role,band,ordering)")
+            # Block same-named negatives across suffixes, including unselected positive pool.
+            neg_sig_seen, neg_reg_seen, neg_host_seen = set(), set(), set()
+            for role in ROLES:
+                target = len(splits[role]) if role == "train" else protocol["evaluation_negative_rows"]
+                for band in range(1, 6):
+                    required = target // 5 + int(band <= target % 5)
+                    n = 0
+                    for domain, reg, sig, host, rank in db.execute(
+                            "SELECT domain,reg,sig,host,rank FROM negative WHERE role=? AND band=? ORDER BY ordering", (role, band)):
+                        if sig in pos_sig or sig in neg_sig_seen or reg in neg_reg_seen or host in neg_host_seen:
+                            continue
+                        splits[role].append({"domain": domain, "label": 0, "family": "tranco", "kind": "non_dga_proxy",
+                            "source_id": "tranco_8PXYV", "origin": "new_proxy_snapshot", "split": role,
+                            "registrable_domain": reg, "host_without_psl_suffix": sig, "generation_group_id": None,
+                            "collection_id": "tranco:8PXYV", "collection_group_id": "registered:" + reg,
+                            "rank": rank, "rank_band": band, "label_basis": "ranked non-DGA proxy, not verified safe"})
+                        neg_sig_seen.add(sig); neg_reg_seen.add(reg); neg_host_seen.add(host)
+                        n += 1
+                        if n == required:
+                            break
+                    if n != required:
+                        raise ValueError(f"Insufficient negative stratum {role}/{band}: {n}/{required}")
+    # Historical replay is explicitly train-only. Do not claim unknown seed groups disjoint.
+    v2train = ROOT / "data/expanded-v2/train.jsonl"
+    preflight_data = json.loads((preflight / "preflight.json").read_text())
+    if digest(v2train) != preflight_data["input_sha256"]["data/expanded-v2/train.jsonl"]:
+        raise ValueError("Historical V2 train changed")
+    with v2train.open(encoding="utf-8") as stream:
+        replay_rows = [json.loads(line) for line in stream]
+    replay_labels = defaultdict(set)
+    for row in replay_rows:
+        reg, sig = psl.parts(row["domain"])
+        for key in ("reg:" + str(reg), "sig:" + str(sig)):
+            replay_labels[key].add(row["label"])
+    replay_conflicts = {key for key, values in replay_labels.items() if len(values) > 1}
+    for row in replay_rows:
+            domain = row["domain"]
+            if not valid_hostname(domain, contract) or intersects(domain, psl, forbidden):
+                stats["replay_forbidden_or_incompatible"] += 1
+                continue
+            reg, sig = psl.parts(domain)
+            if not reg:
+                stats["replay_forbidden_or_incompatible"] += 1
+                continue
+            if "reg:" + reg in replay_conflicts or "sig:" + sig in replay_conflicts:
+                stats["replay_cross_label_alias_quarantined"] += 1
+                continue
+            row.update(split="train", origin="historical_train_replay", source_id="historical_v2_train",
+                       registrable_domain=reg, host_without_psl_suffix=sig, generation_group_id=None,
+                       generation_metadata="unknown: do not infer seed/time/wordlist group")
+            splits["train"].append(row)
+            stats["historical_train_replayed"] += 1
+    checks = verify_split_rows(splits, psl)
+    issues = []
+    counts = {}
+    for role, rows in splits.items():
+        counts[role] = {"rows": len(rows), "labels": dict(Counter(str(r["label"]) for r in rows)),
+            "kinds": dict(Counter(r["kind"] for r in rows)), "families": dict(Counter(r["family"] for r in rows)),
+            "origins": dict(Counter(r["origin"] for r in rows)),
+            "known_generation_groups": len({r["generation_group_id"] for r in rows if r.get("generation_group_id")})}
+        if role != "train":
+            for family in families:
+                if counts[role]["families"].get(family, 0) < protocol["minimum_eval_each_family"]:
+                    issues.append(f"Too few {family} examples in {role}")
+        rows.sort(key=lambda r: stable(role + "|" + r["domain"]))
+        write_jsonl(output / (role + ".jsonl"), rows)
+    freeze_sources(sources, preflight)
+    manifest = {"created_utc": datetime.now(timezone.utc).isoformat(),
+        "status": "READY_FOR_TRAINING_REVIEW" if not issues else "DATA_INCOMPLETE",
+        "training_started": False, "inference_performed": False, "deployment_allowed": False,
+        "counts": counts, "stats": dict(stats), "issues": issues, "leakage_checks": checks,
+        "encoder": contract, "source_manifest_sha256": digest(sources / "source_manifest.json"),
+        "source_directory": str(sources.resolve()), "source_files": source_manifest["files"],
+        "historical_ledger_sha256": digest(ledger), "historical_v2_train_sha256": digest(v2train),
+        "script_sha256": digest(__file__), "idna_version": idna.__version__,
+        "files": {p.name: digest(p) for p in output.iterdir() if p.is_file()},
+        "limitations": ["Generated strings are not observed malicious traffic or registrations",
+            "Unseen words and unseen families are not measured; original wordlists are reused",
+            "Gozi holdout uses future-date algorithm inputs, not observed future malware",
+            "Old pretraining and old generation seed/time metadata are unknown",
+            "Historical V2 evaluation/diagnostics and discussed examples excluded, not used for selection",
+            "Negative partitions are registrable-domain disjoint within one snapshot, not temporal/source independent",
+            "Fresh dictionary cohorts cover Suppobox/Gozi, not fresh Matsnu/Rovnix",
+            "No model score used for collection, deduplication or split allocation",
+            "Proxy-label FPR is not guaranteed real-network FPR"]}
+    write_json(output / "manifest.json", manifest)
+    with (output / "BAO_CAO_DU_LIEU_V3.md").open("x", encoding="utf-8") as stream:
+        stream.write("# Dữ liệu V3 — chưa train, chưa suy luận\n\n")
+        stream.write(f"Trạng thái: {manifest['status']}.\n\n")
+        stream.write("| Tập | Tổng mẫu | Dictionary | Character | Non-DGA proxy |\n|---|---:|---:|---:|---:|\n")
+        for role, item in counts.items():
+            kinds = item["kinds"]
+            stream.write(f"| {role} | {item['rows']} | {kinds.get('dictionary',0)} | {kinds.get('character',0)} | {kinds.get('non_dga_proxy',0)} |\n")
+        stream.write("\nTrain gồm replay train V2 có đánh dấu; các tập còn lại chỉ dùng dữ liệu mới đã loại "
+            "trùng local. Không import TensorFlow, không train, không resolve domain, không sửa Ubuntu.\n\n")
+        stream.write("Đã kiểm tra trùng domain, hostname bỏ hậu tố cuối, registrable-domain bằng PSL có "
+            "PRIVATE, hostname bỏ public suffix và nhóm sinh đã biết. Wordlist gốc giữ nguyên; "
+            "không tuyên bố unseen-word/unseen-family. Metadata seed/thời gian train legacy cũ vẫn không rõ.\n\n")
+        stream.write("Tranco 8PXYV là proxy non-DGA, không phải bằng chứng website an toàn. Negative "
+            "cùng một snapshot, chỉ tách nhóm registrable-domain, không độc lập theo ngày thu thập. "
+            "Gozi holdout 2027–2028 là tham số sinh offline, không phải traffic tương lai đã quan sát.\n\n")
+        stream.write("Đọc manifest.json, data_protocol.json và source_audit.json để xem provenance, counts, "
+            "hash và hạn chế. Chưa đọc score của locked_holdout. Cần review/freeze protocol trước khi train.\n")
+    write_json(output / "checksums.json", {p.name: digest(p) for p in output.iterdir() if p.is_file()})
+    print(json.dumps({"output": str(output), "status": manifest["status"], "counts": counts,
+                      "issues": issues, "training_started": False}), flush=True)
+    return manifest
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--sources", type=Path, required=True)
+    parser.add_argument("--preflight", type=Path, required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    prepare(args.sources, args.preflight, args.output)

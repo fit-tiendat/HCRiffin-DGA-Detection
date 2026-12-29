@@ -1,0 +1,31 @@
+HCRiffin - DNS-Based DGA Detection with CNN-LSTM
+Local review copy. Component notices and scope.
+
+HCRiffin upstream
+Copyright (c) 2023 HaoPV-HPT
+The upstream MIT notice and permission text are preserved verbatim in
+LICENSES/HCRiffin_MIT_LICENSE.txt. Keep that file with the inherited
+character-map and maximum-length excerpt in
+publication/derived/encoder_constants_public.py. The original encoder loader,
+example names and weights are withheld. No replacement bundle is supplied.
+
+Other components
+The project refers to SELKS, Scirius, Suricata, Logstash, Elasticsearch,
+Kibana, TensorFlow, Keras, NumPy, h5py, scikit-learn, idna and libseccomp.
+The selected integration source contains team logic. No upstream stack,
+container images or dependency distributions are bundled. Upstream terms
+continue to govern those components. The research records also refer to
+external generators, public suffix data, ranking data and wordlists.
+Their code distributions and datasets are excluded.
+
+Research contributions, selected submission helpers and publication material
+are identified in publication/PUBLIC_SOURCE_MAP.csv. Third-party notices do
+not grant rights in separately owned work. No repository-wide license has
+been adopted. See docs/contributions.md and docs/access-requests.md.
+
+Publication illustrations
+The diagrams and charts are new illustrations based on the cited records.
+The two cropped lab screenshots show a Kibana Discover histogram and a
+project model selector. Product names and interface elements remain subject
+to their respective rights. No software or right to reuse third-party
+interfaces is conveyed by these excerpts.

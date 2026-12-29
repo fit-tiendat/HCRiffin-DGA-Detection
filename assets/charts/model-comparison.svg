@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 565" width="1100" height="565" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>Dictionary recall rose from 12.29% to 88.31%</title>
+<desc>Model thresholds differ. Both recall scales run from zero to 100 percent. The right-hand panel shows proxy false positives from zero to two percent.</desc>
+<rect x="0" y="0" width="1100" height="565" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="10" height="100" rx="0" fill="#006B62" stroke="none" stroke-width="1"/>
+<text x="40" y="36" fill="#006B62" font-size="18" font-weight="700" text-anchor="start">POLICY VALIDATION    /    SAME 24,600 NAMES</text>
+<text x="40" y="82" fill="#102B46" font-size="35" font-weight="700" text-anchor="start">Dictionary recall rose from 12.29% to 88.31%</text>
+<text x="1060" y="36" fill="#456078" font-size="18" font-weight="700" text-anchor="end">HCRiffin    /    05</text>
+<text x="196" y="146" fill="#102B46" font-size="23" font-weight="700" text-anchor="start">Character recall</text>
+<text x="196" y="178" fill="#456078" font-size="17" font-weight="400" text-anchor="start">2,400 DGA  ·  0–100%</text>
+<text x="494" y="146" fill="#102B46" font-size="23" font-weight="700" text-anchor="start">Dictionary recall</text>
+<text x="494" y="178" fill="#456078" font-size="17" font-weight="400" text-anchor="start">7,200 DGA  ·  micro  ·  0–100%</text>
+<text x="808" y="146" fill="#102B46" font-size="23" font-weight="700" text-anchor="start">Proxy FPR</text>
+<text x="808" y="178" fill="#456078" font-size="17" font-weight="400" text-anchor="start">15,000 proxy  ·  0–2%</text>
+<path d="M 40 197 L 1060 197" fill="none" stroke="#CFDDE7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="40" y="257" fill="#506A83" font-size="25" font-weight="700" text-anchor="start">Legacy</text>
+<text x="196" y="247" fill="#506A83" font-size="24" font-weight="700" text-anchor="start">97.2083%</text>
+<rect x="196" y="260" width="244" height="14" rx="7.0" fill="#DFE9F1" stroke="none" stroke-width="1"/>
+<rect x="196" y="260" width="237.188" height="14" rx="7.0" fill="#506A83" stroke="none" stroke-width="1"/>
+<text x="494" y="247" fill="#506A83" font-size="24" font-weight="700" text-anchor="start">12.2917%</text>
+<rect x="494" y="260" width="244" height="14" rx="7.0" fill="#DFE9F1" stroke="none" stroke-width="1"/>
+<rect x="494" y="260" width="29.992" height="14" rx="7.0" fill="#506A83" stroke="none" stroke-width="1"/>
+<text x="808" y="247" fill="#506A83" font-size="24" font-weight="700" text-anchor="start">1.7267%</text>
+<rect x="808" y="260" width="244" height="14" rx="7.0" fill="#DFE9F1" stroke="none" stroke-width="1"/>
+<rect x="808" y="260" width="210.653" height="14" rx="7.0" fill="#506A83" stroke="none" stroke-width="1"/>
+<text x="40" y="349" fill="#1755AC" font-size="25" font-weight="700" text-anchor="start">V2</text>
+<text x="196" y="339" fill="#1755AC" font-size="24" font-weight="700" text-anchor="start">95.9167%</text>
+<rect x="196" y="352" width="244" height="14" rx="7.0" fill="#DFE9F1" stroke="none" stroke-width="1"/>
+<rect x="196" y="352" width="234.037" height="14" rx="7.0" fill="#1755AC" stroke="none" stroke-width="1"/>
+<text x="494" y="339" fill="#1755AC" font-size="24" font-weight="700" text-anchor="start">86.2500%</text>
+<rect x="494" y="352" width="244" height="14" rx="7.0" fill="#DFE9F1" stroke="none" stroke-width="1"/>
+<rect x="494" y="352" width="210.45" height="14" rx="7.0" fill="#1755AC" stroke="none" stroke-width="1"/>
+<text x="808" y="339" fill="#1755AC" font-size="24" font-weight="700" text-anchor="start">1.3467%</text>
+<rect x="808" y="352" width="244" height="14" rx="7.0" fill="#DFE9F1" stroke="none" stroke-width="1"/>
+<rect x="808" y="352" width="164.293" height="14" rx="7.0" fill="#1755AC" stroke="none" stroke-width="1"/>
+<text x="40" y="441" fill="#006B62" font-size="25" font-weight="700" text-anchor="start">V3  ·  C1</text>
+<text x="196" y="431" fill="#006B62" font-size="24" font-weight="700" text-anchor="start">98.3333%</text>
+<rect x="196" y="444" width="244" height="14" rx="7.0" fill="#DFE9F1" stroke="none" stroke-width="1"/>
+<rect x="196" y="444" width="239.933" height="14" rx="7.0" fill="#006B62" stroke="none" stroke-width="1"/>
+<text x="494" y="431" fill="#006B62" font-size="24" font-weight="700" text-anchor="start">88.3056%</text>
+<rect x="494" y="444" width="244" height="14" rx="7.0" fill="#DFE9F1" stroke="none" stroke-width="1"/>
+<rect x="494" y="444" width="215.466" height="14" rx="7.0" fill="#006B62" stroke="none" stroke-width="1"/>
+<text x="808" y="431" fill="#006B62" font-size="24" font-weight="700" text-anchor="start">0.9867%</text>
+<rect x="808" y="444" width="244" height="14" rx="7.0" fill="#DFE9F1" stroke="none" stroke-width="1"/>
+<rect x="808" y="444" width="120.373" height="14" rx="7.0" fill="#006B62" stroke="none" stroke-width="1"/>
+<path d="M 40 483 L 1060 483" fill="none" stroke="#CFDDE7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="40" y="519" fill="#456078" font-size="20" font-weight="400" text-anchor="start">Higher recall is better. Lower proxy FPR is better. Each model uses its own decision threshold.</text>
+<text x="40" y="546" fill="#456078" font-size="19" font-weight="400" text-anchor="start">V3 selected its cutoff on this split. The locked holdout is reported separately.</text>
+</svg>

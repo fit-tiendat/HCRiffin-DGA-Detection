@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 609" width="1100" height="609" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>The V3 winner started from Legacy</title>
+<desc>Six arrows show the source of the initial weights. V2 from-original and V3 original_balanced_kinds were selected. C2 starts from the V2 winner.</desc>
+<rect x="0" y="0" width="1100" height="609" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="10" height="100" rx="0" fill="#006B62" stroke="none" stroke-width="1"/>
+<text x="40" y="36" fill="#006B62" font-size="18" font-weight="700" text-anchor="start">TRANSFER LEARNING    /    WEIGHT INITIALIZATION</text>
+<text x="40" y="82" fill="#102B46" font-size="35" font-weight="700" text-anchor="start">The V3 winner started from Legacy</text>
+<text x="1060" y="36" fill="#456078" font-size="18" font-weight="700" text-anchor="end">HCRiffin    /    02</text>
+<text x="40" y="138" fill="#456078" font-size="18" font-weight="700" text-anchor="start">STARTING MODEL</text>
+<text x="374" y="138" fill="#456078" font-size="18" font-weight="700" text-anchor="start">FINE-TUNING RUN</text>
+<text x="736" y="138" fill="#456078" font-size="18" font-weight="700" text-anchor="start">NEXT RUN</text>
+<rect x="40" y="256" width="248" height="100" rx="12" fill="#102B46" stroke="none" stroke-width="1"/>
+<text x="60" y="291" fill="#FFFFFF" font-size="23" font-weight="700" text-anchor="start">Legacy</text>
+<text x="60" y="322" fill="#FFFFFF" font-size="19" font-weight="400" text-anchor="start">Inherited CNN-LSTM</text>
+<rect x="374" y="160" width="290" height="86" rx="12" fill="#EFF5FA" stroke="none" stroke-width="1"/>
+<text x="394" y="195" fill="#102B46" font-size="23" font-weight="700" text-anchor="start">V1 CPU pilot</text>
+<text x="394" y="226" fill="#456078" font-size="19" font-weight="400" text-anchor="start">Initial experiment</text>
+<rect x="736" y="160" width="324" height="86" rx="12" fill="#EFF5FA" stroke="none" stroke-width="1"/>
+<text x="756" y="195" fill="#102B46" font-size="23" font-weight="700" text-anchor="start">V2 from-v1</text>
+<text x="756" y="226" fill="#456078" font-size="19" font-weight="400" text-anchor="start">Initialized from pilot</text>
+<rect x="374" y="270" width="290" height="86" rx="12" fill="#DCF4ED" stroke="none" stroke-width="1"/>
+<text x="394" y="305" fill="#006B62" font-size="23" font-weight="700" text-anchor="start">V2 from-original</text>
+<text x="394" y="336" fill="#163854" font-size="19" font-weight="400" text-anchor="start">V2 winner</text>
+<rect x="736" y="270" width="324" height="86" rx="12" fill="#E6F0FF" stroke="none" stroke-width="1"/>
+<text x="756" y="305" fill="#1755AC" font-size="23" font-weight="700" text-anchor="start">V3  ·  C2</text>
+<text x="756" y="336" fill="#163854" font-size="19" font-weight="400" text-anchor="start">v2_balanced_kinds</text>
+<rect x="374" y="380" width="290" height="86" rx="12" fill="#E6F0FF" stroke="none" stroke-width="1"/>
+<text x="394" y="415" fill="#1755AC" font-size="23" font-weight="700" text-anchor="start">V3  ·  C0</text>
+<text x="394" y="446" fill="#163854" font-size="19" font-weight="400" text-anchor="start">original_control</text>
+<rect x="374" y="490" width="290" height="86" rx="12" fill="#DCF4ED" stroke="none" stroke-width="1"/>
+<text x="394" y="525" fill="#006B62" font-size="23" font-weight="700" text-anchor="start">V3  ·  C1     /     V3 winner</text>
+<text x="394" y="556" fill="#163854" font-size="19" font-weight="400" text-anchor="start">original_balanced_kinds</text>
+<path d="M 289 306 L 326 306" fill="none" stroke="#506A83" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 326 203 L 326 533" fill="none" stroke="#506A83" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 326 203 L 368 203" fill="none" stroke="#506A83" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 358.0 209.0 L 368 203 L 358.0 197.0 Z" fill="#506A83" stroke="#506A83" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 326 313 L 368 313" fill="none" stroke="#006B62" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 358.0 319.0 L 368 313 L 358.0 307.0 Z" fill="#006B62" stroke="#006B62" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 326 423 L 368 423" fill="none" stroke="#506A83" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 358.0 429.0 L 368 423 L 358.0 417.0 Z" fill="#506A83" stroke="#506A83" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 326 533 L 368 533" fill="none" stroke="#006B62" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 358.0 539.0 L 368 533 L 358.0 527.0 Z" fill="#006B62" stroke="#006B62" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 669 203 L 730 203" fill="none" stroke="#506A83" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 720.0 209.0 L 730 203 L 720.0 197.0 Z" fill="#506A83" stroke="#506A83" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 669 313 L 730 313" fill="none" stroke="#506A83" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 720.0 319.0 L 730 313 L 720.0 307.0 Z" fill="#506A83" stroke="#506A83" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="326" cy="306" r="5" fill="#506A83"/>
+<text x="736" y="439" fill="#163854" font-size="21" font-weight="700" text-anchor="start">How to read the arrows</text>
+<text x="736" y="477" fill="#456078" font-size="19" font-weight="400" text-anchor="start">Arrows indicate initial weights.</text>
+<text x="736" y="507" fill="#456078" font-size="19" font-weight="400" text-anchor="start">Only C2 starts from V2.</text>
+<text x="736" y="537" fill="#456078" font-size="19" font-weight="400" text-anchor="start">C0 and C1 both start from Legacy.</text>
+</svg>

@@ -1,0 +1,14 @@
+{
+  "candidate_id": "original_balanced_kinds",
+  "checkpoint_sha256": "918d5d14792a508033f0f22d1acc0ce35da1caba58aae0e28d85acf1ce51a1a2",
+  "encoder_sha256": "e141d56f74641ec77f4b44ec2615428dc3213c7fdfb2d860e0a6e18e7268753a",
+  "encoder_source_sha256": "92705ef08c11c7c6283b7dad84ff87a9a3adce4dff86ed83dbee1c5eb23f9cd9",
+  "threshold": 0.883524000644684,
+  "threshold_hex": "0x1.c45d420000001p-1",
+  "comparison": ">=",
+  "score_dtype": "float64",
+  "threshold_dtype": "float64",
+  "selection_script_sha256": "15ee32947a0b60b4b4e180e769885b8c4726f33b993a0b9792b558f732fed2c1",
+  "policy_protocol_sha256": "2186afb77759650c6fb64f241629ea66159bed891fb9a7a2567a9f3127bf5753",
+  "training_protocol_sha256": "60edd33b1c34eb0ec8a216b07ec898582a3fbc750087c9768ea4b2cff1e3cdeb"
+}

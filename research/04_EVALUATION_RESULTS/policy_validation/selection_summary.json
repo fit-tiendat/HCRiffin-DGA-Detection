@@ -1,0 +1,866 @@
+{
+  "status": "POLICY_WINNER_SELECTED_HOLDOUT_LOCKED",
+  "completed_utc": "2026-10-14T13:22:37.598749+00:00",
+  "baselines": {
+    "legacy": {
+      "threshold": 0.5,
+      "threshold_hex": "0x1.0000000000000p-1",
+      "confusion_matrix": {
+        "true_negative": 14741,
+        "false_positive": 259,
+        "false_negative": 6382,
+        "true_positive": 3218
+      },
+      "non_dga_proxy": {
+        "support": 15000,
+        "false_positive": 259,
+        "fpr": 0.017266666666666666,
+        "ci95": [
+          0.015302258633844318,
+          0.019478264757643915
+        ]
+      },
+      "character": {
+        "support": 2400,
+        "true_positive": 2333,
+        "recall": 0.9720833333333333,
+        "ci95": [
+          0.964700501237785,
+          0.9779573398960815
+        ]
+      },
+      "dictionary": {
+        "support": 7200,
+        "true_positive": 885,
+        "micro_recall": 0.12291666666666666,
+        "macro_recall": 0.12291666666666666,
+        "macro_exact": {
+          "numerator": 59,
+          "denominator": 480
+        },
+        "micro_ci95": [
+          0.11553294040509962,
+          0.1307025533881079
+        ],
+        "macro_ci95": null,
+        "macro_ci_note": "Mean of source-variant recalls; no binomial CI invented for the macro statistic"
+      },
+      "by_family": {
+        "alureon": {
+          "label": 1,
+          "kind": "character",
+          "support": 1200,
+          "true_positive": 1143,
+          "false_negative": 57,
+          "recall": 0.9525,
+          "ci95": [
+            0.938954098795922,
+            0.9631580456586029
+          ]
+        },
+        "cryptolocker": {
+          "label": 1,
+          "kind": "character",
+          "support": 1200,
+          "true_positive": 1190,
+          "false_negative": 10,
+          "recall": 0.9916666666666667,
+          "ci95": [
+            0.9847282563176801,
+            0.9954672597562971
+          ]
+        },
+        "gozi_gpl": {
+          "label": 1,
+          "kind": "dictionary",
+          "support": 1200,
+          "true_positive": 93,
+          "false_negative": 1107,
+          "recall": 0.0775,
+          "ci95": [
+            0.06368395571862093,
+            0.09401243979069007
+          ]
+        },
+        "gozi_luther": {
+          "label": 1,
+          "kind": "dictionary",
+          "support": 1200,
+          "true_positive": 549,
+          "false_negative": 651,
+          "recall": 0.4575,
+          "ci95": [
+            0.4294930377227926,
+            0.4857781973284398
+          ]
+        },
+        "gozi_rfc4343": {
+          "label": 1,
+          "kind": "dictionary",
+          "support": 1200,
+          "true_positive": 166,
+          "false_negative": 1034,
+          "recall": 0.13833333333333334,
+          "ci95": [
+            0.11995051588610828,
+            0.15902430788320332
+          ]
+        },
+        "suppobox_1": {
+          "label": 1,
+          "kind": "dictionary",
+          "support": 1200,
+          "true_positive": 34,
+          "false_negative": 1166,
+          "recall": 0.028333333333333332,
+          "ci95": [
+            0.02034551348630239,
+            0.039331330415610884
+          ]
+        },
+        "suppobox_2": {
+          "label": 1,
+          "kind": "dictionary",
+          "support": 1200,
+          "true_positive": 8,
+          "false_negative": 1192,
+          "recall": 0.006666666666666667,
+          "ci95": [
+            0.003381911675911539,
+            0.013099875585453582
+          ]
+        },
+        "suppobox_3": {
+          "label": 1,
+          "kind": "dictionary",
+          "support": 1200,
+          "true_positive": 35,
+          "false_negative": 1165,
+          "recall": 0.029166666666666667,
+          "ci95": [
+            0.02104550122322981,
+            0.04029269101101224
+          ]
+        },
+        "tranco": {
+          "label": 0,
+          "kind": "non_dga_proxy",
+          "support": 15000,
+          "false_positive": 259,
+          "true_negative": 14741,
+          "fpr": 0.017266666666666666,
+          "ci95": [
+            0.015302258633844318,
+            0.019478264757643915
+          ]
+        }
+      },
+      "by_rank_band": {
+        "1": {
+          "support": 3000,
+          "false_positive": 55,
+          "fpr": 0.018333333333333333,
+          "ci95": [
+            0.014112458346255944,
+            0.023786165925808074
+          ]
+        },
+        "2": {
+          "support": 3000,
+          "false_positive": 45,
+          "fpr": 0.015,
+          "ci95": [
+            0.011229377297908946,
+            0.02001110596565724
+          ]
+        },
+        "3": {
+          "support": 3000,
+          "false_positive": 55,
+          "fpr": 0.018333333333333333,
+          "ci95": [
+            0.014112458346255944,
+            0.023786165925808074
+          ]
+        },
+        "4": {
+          "support": 3000,
+          "false_positive": 60,
+          "fpr": 0.02,
+          "ci95": [
+            0.015569816893370038,
+            0.025657877882942888
+          ]
+        },
+        "5": {
+          "support": 3000,
+          "false_positive": 44,
+          "fpr": 0.014666666666666666,
+          "ci95": [
+            0.010943766686006835,
+            0.019630902476709566
+          ]
+        }
+      },
+      "ci_method": "nominal two-sided Wilson 95%; grouping/dependence and policy selection are not adjusted"
+    },
+    "v2": {
+      "threshold": 0.9293439388275148,
+      "threshold_hex": "0x1.dbd2f80000001p-1",
+      "confusion_matrix": {
+        "true_negative": 14798,
+        "false_positive": 202,
+        "false_negative": 1088,
+        "true_positive": 8512
+      },
+      "non_dga_proxy": {
+        "support": 15000,
+        "false_positive": 202,
+        "fpr": 0.013466666666666667,
+        "ci95": [
+          0.011742727404695482,
+          0.01543974182760408
+        ]
+      },
+      "character": {
+        "support": 2400,
+        "true_positive": 2302,
+        "recall": 0.9591666666666666,
+        "ci95": [
+          0.9504876073515521,
+          0.9663781834070718
+        ]
+      },
+      "dictionary": {
+        "support": 7200,
+        "true_positive": 6210,
+        "micro_recall": 0.8625,
+        "macro_recall": 0.8625,
+        "macro_exact": {
+          "numerator": 69,
+          "denominator": 80
+        },
+        "micro_ci95": [
+          0.8543519710858025,
+          0.8702614216212798
+        ],
+        "macro_ci95": null,
+        "macro_ci_note": "Mean of source-variant recalls; no binomial CI invented for the macro statistic"
+      },
+      "by_family": {
+        "alureon": {
+          "label": 1,
+          "kind": "character",
+          "support": 1200,
+          "true_positive": 1133,
+          "false_negative": 67,
+          "recall": 0.9441666666666667,
+          "ci95": [
+            0.9297022795287673,
+            0.9557963816024699
+          ]
+        },
+        "cryptolocker": {
+          "label": 1,
+          "kind": "character",
+          "support": 1200,
+          "true_positive": 1169,
+          "false_negative": 31,
+          "recall": 0.9741666666666666,
+          "ci95": [
+            0.9635654763400676,
+            0.9817417247550053
+          ]
+        },
+        "gozi_gpl": {
+          "label": 1,
+          "kind": "dictionary",
+          "support": 1200,
+          "true_positive": 1174,
+          "false_negative": 26,
+          "recall": 0.9783333333333334,
+          "ci95": [
+            0.9684421563950483,
+            0.9851717863616687
+          ]
+        },
+        "gozi_luther": {
+          "label": 1,
+          "kind": "dictionary",
+          "support": 1200,
+          "true_positive": 1088,
+          "false_negative": 112,
+          "recall": 0.9066666666666666,
+          "ci95": [
+            0.8888852581100046,
+            0.9218527280664375
+          ]
+        },
+        "gozi_rfc4343": {
+          "label": 1,
+          "kind": "dictionary",
+          "support": 1200,
+          "true_positive": 943,
+          "false_negative": 257,
+          "recall": 0.7858333333333334,
+          "ci95": [
+            0.7617291045184298,
+            0.8081133734703401
+          ]
+        },
+        "suppobox_1": {
+          "label": 1,
+          "kind": "dictionary",
+          "support": 1200,
+          "true_positive": 975,
+          "false_negative": 225,
+          "recall": 0.8125,
+          "ci95": [
+            0.789431940526446,
+            0.8335736840968446
+          ]
+        },
+        "suppobox_2": {
+          "label": 1,
+          "kind": "dictionary",
+          "support": 1200,
+          "true_positive": 894,
+          "false_negative": 306,
+          "recall": 0.745,
+          "ci95": [
+            0.7195844567989482,
+            0.7688519529057116
+          ]
+        },
+        "suppobox_3": {
+          "label": 1,
+          "kind": "dictionary",
+          "support": 1200,
+          "true_positive": 1136,
+          "false_negative": 64,
+          "recall": 0.9466666666666667,
+          "ci95": [
+            0.9324686636941517,
+            0.9580140424340717
+          ]
+        },
+        "tranco": {
+          "label": 0,
+          "kind": "non_dga_proxy",
+          "support": 15000,
+          "false_positive": 202,
+          "true_negative": 14798,
+          "fpr": 0.013466666666666667,
+          "ci95": [
+            0.011742727404695482,
+            0.01543974182760408
+          ]
+        }
+      },
+      "by_rank_band": {
+        "1": {
+          "support": 3000,
+          "false_positive": 41,
+          "fpr": 0.013666666666666667,
+          "ci95": [
+            0.010090333246530282,
+            0.018486893613636774
+          ]
+        },
+        "2": {
+          "support": 3000,
+          "false_positive": 28,
+          "fpr": 0.009333333333333334,
+          "ci95": [
+            0.0064653588228406,
+            0.01345628472627928
+          ]
+        },
+        "3": {
+          "support": 3000,
+          "false_positive": 40,
+          "fpr": 0.013333333333333334,
+          "ci95": [
+            0.009807054350147202,
+            0.01810435840917007
+          ]
+        },
+        "4": {
+          "support": 3000,
+          "false_positive": 39,
+          "fpr": 0.013,
+          "ci95": [
+            0.009524410987561932,
+            0.017721187670905556
+          ]
+        },
+        "5": {
+          "support": 3000,
+          "false_positive": 54,
+          "fpr": 0.018,
+          "ci95": [
+            0.01382214963784215,
+            0.02341066053337208
+          ]
+        }
+      },
+      "ci_method": "nominal two-sided Wilson 95%; grouping/dependence and policy selection are not adjusted"
+    }
+  },
+  "candidates": {
+    "original_control": null,
+    "original_balanced_kinds": {
+      "threshold": 0.883524000644684,
+      "threshold_hex": "0x1.c45d420000001p-1",
+      "metrics": {
+        "threshold": 0.883524000644684,
+        "threshold_hex": "0x1.c45d420000001p-1",
+        "confusion_matrix": {
+          "true_negative": 14852,
+          "false_positive": 148,
+          "false_negative": 882,
+          "true_positive": 8718
+        },
+        "non_dga_proxy": {
+          "support": 15000,
+          "false_positive": 148,
+          "fpr": 0.009866666666666666,
+          "ci95": [
+            0.008405650110409094,
+            0.011578662550027515
+          ]
+        },
+        "character": {
+          "support": 2400,
+          "true_positive": 2360,
+          "recall": 0.9833333333333333,
+          "ci95": [
+            0.9773853409619752,
+            0.9877365440471025
+          ]
+        },
+        "dictionary": {
+          "support": 7200,
+          "true_positive": 6358,
+          "micro_recall": 0.8830555555555556,
+          "macro_recall": 0.8830555555555556,
+          "macro_exact": {
+            "numerator": 3179,
+            "denominator": 3600
+          },
+          "micro_ci95": [
+            0.8754276952023391,
+            0.8902748860567157
+          ],
+          "macro_ci95": null,
+          "macro_ci_note": "Mean of source-variant recalls; no binomial CI invented for the macro statistic"
+        },
+        "by_family": {
+          "alureon": {
+            "label": 1,
+            "kind": "character",
+            "support": 1200,
+            "true_positive": 1173,
+            "false_negative": 27,
+            "recall": 0.9775,
+            "ci95": [
+              0.9674613844297888,
+              0.9844912099945993
+            ]
+          },
+          "cryptolocker": {
+            "label": 1,
+            "kind": "character",
+            "support": 1200,
+            "true_positive": 1187,
+            "false_negative": 13,
+            "recall": 0.9891666666666666,
+            "ci95": [
+              0.9815533657706362,
+              0.9936581053063546
+            ]
+          },
+          "gozi_gpl": {
+            "label": 1,
+            "kind": "dictionary",
+            "support": 1200,
+            "true_positive": 1171,
+            "false_negative": 29,
+            "recall": 0.9758333333333333,
+            "ci95": [
+              0.9655082635637513,
+              0.9831216341959792
+            ]
+          },
+          "gozi_luther": {
+            "label": 1,
+            "kind": "dictionary",
+            "support": 1200,
+            "true_positive": 1037,
+            "false_negative": 163,
+            "recall": 0.8641666666666666,
+            "ci95": [
+              0.8436159942187724,
+              0.8823932270089021
+            ]
+          },
+          "gozi_rfc4343": {
+            "label": 1,
+            "kind": "dictionary",
+            "support": 1200,
+            "true_positive": 886,
+            "false_negative": 314,
+            "recall": 0.7383333333333333,
+            "ci95": [
+              0.7127319007912845,
+              0.7624137222547451
+            ]
+          },
+          "suppobox_1": {
+            "label": 1,
+            "kind": "dictionary",
+            "support": 1200,
+            "true_positive": 1012,
+            "false_negative": 188,
+            "recall": 0.8433333333333334,
+            "ci95": [
+              0.8216755975402035,
+              0.8627999153792518
+            ]
+          },
+          "suppobox_2": {
+            "label": 1,
+            "kind": "dictionary",
+            "support": 1200,
+            "true_positive": 1066,
+            "false_negative": 134,
+            "recall": 0.8883333333333333,
+            "ci95": [
+              0.8692595337970105,
+              0.9049287890681986
+            ]
+          },
+          "suppobox_3": {
+            "label": 1,
+            "kind": "dictionary",
+            "support": 1200,
+            "true_positive": 1186,
+            "false_negative": 14,
+            "recall": 0.9883333333333333,
+            "ci95": [
+              0.9805122967086947,
+              0.9930378260359675
+            ]
+          },
+          "tranco": {
+            "label": 0,
+            "kind": "non_dga_proxy",
+            "support": 15000,
+            "false_positive": 148,
+            "true_negative": 14852,
+            "fpr": 0.009866666666666666,
+            "ci95": [
+              0.008405650110409094,
+              0.011578662550027515
+            ]
+          }
+        },
+        "by_rank_band": {
+          "1": {
+            "support": 3000,
+            "false_positive": 29,
+            "fpr": 0.009666666666666667,
+            "ci95": [
+              0.0067390263076782565,
+              0.013848431342291408
+            ]
+          },
+          "2": {
+            "support": 3000,
+            "false_positive": 17,
+            "fpr": 0.005666666666666667,
+            "ci95": [
+              0.0035410565832478284,
+              0.00905663185652444
+            ]
+          },
+          "3": {
+            "support": 3000,
+            "false_positive": 34,
+            "fpr": 0.011333333333333334,
+            "ci95": [
+              0.008121612371847138,
+              0.015794915782371438
+            ]
+          },
+          "4": {
+            "support": 3000,
+            "false_positive": 31,
+            "fpr": 0.010333333333333333,
+            "ci95": [
+              0.007289344567375226,
+              0.014629741284294003
+            ]
+          },
+          "5": {
+            "support": 3000,
+            "false_positive": 37,
+            "fpr": 0.012333333333333333,
+            "ci95": [
+              0.008961127098019293,
+              0.01695284335874863
+            ]
+          }
+        },
+        "ci_method": "nominal two-sided Wilson 95%; grouping/dependence and policy selection are not adjusted"
+      },
+      "gates": {
+        "fpr": true,
+        "character": true,
+        "dictionary_micro": true,
+        "dictionary_macro": true,
+        "eligible": true
+      }
+    },
+    "v2_balanced_kinds": null
+  },
+  "winner": {
+    "candidate_id": "original_balanced_kinds",
+    "threshold": 0.883524000644684,
+    "threshold_hex": "0x1.c45d420000001p-1",
+    "metrics": {
+      "threshold": 0.883524000644684,
+      "threshold_hex": "0x1.c45d420000001p-1",
+      "confusion_matrix": {
+        "true_negative": 14852,
+        "false_positive": 148,
+        "false_negative": 882,
+        "true_positive": 8718
+      },
+      "non_dga_proxy": {
+        "support": 15000,
+        "false_positive": 148,
+        "fpr": 0.009866666666666666,
+        "ci95": [
+          0.008405650110409094,
+          0.011578662550027515
+        ]
+      },
+      "character": {
+        "support": 2400,
+        "true_positive": 2360,
+        "recall": 0.9833333333333333,
+        "ci95": [
+          0.9773853409619752,
+          0.9877365440471025
+        ]
+      },
+      "dictionary": {
+        "support": 7200,
+        "true_positive": 6358,
+        "micro_recall": 0.8830555555555556,
+        "macro_recall": 0.8830555555555556,
+        "macro_exact": {
+          "numerator": 3179,
+          "denominator": 3600
+        },
+        "micro_ci95": [
+          0.8754276952023391,
+          0.8902748860567157
+        ],
+        "macro_ci95": null,
+        "macro_ci_note": "Mean of source-variant recalls; no binomial CI invented for the macro statistic"
+      },
+      "by_family": {
+        "alureon": {
+          "label": 1,
+          "kind": "character",
+          "support": 1200,
+          "true_positive": 1173,
+          "false_negative": 27,
+          "recall": 0.9775,
+          "ci95": [
+            0.9674613844297888,
+            0.9844912099945993
+          ]
+        },
+        "cryptolocker": {
+          "label": 1,
+          "kind": "character",
+          "support": 1200,
+          "true_positive": 1187,
+          "false_negative": 13,
+          "recall": 0.9891666666666666,
+          "ci95": [
+            0.9815533657706362,
+            0.9936581053063546
+          ]
+        },
+        "gozi_gpl": {
+          "label": 1,
+          "kind": "dictionary",
+          "support": 1200,
+          "true_positive": 1171,
+          "false_negative": 29,
+          "recall": 0.9758333333333333,
+          "ci95": [
+            0.9655082635637513,
+            0.9831216341959792
+          ]
+        },
+        "gozi_luther": {
+          "label": 1,
+          "kind": "dictionary",
+          "support": 1200,
+          "true_positive": 1037,
+          "false_negative": 163,
+          "recall": 0.8641666666666666,
+          "ci95": [
+            0.8436159942187724,
+            0.8823932270089021
+          ]
+        },
+        "gozi_rfc4343": {
+          "label": 1,
+          "kind": "dictionary",
+          "support": 1200,
+          "true_positive": 886,
+          "false_negative": 314,
+          "recall": 0.7383333333333333,
+          "ci95": [
+            0.7127319007912845,
+            0.7624137222547451
+          ]
+        },
+        "suppobox_1": {
+          "label": 1,
+          "kind": "dictionary",
+          "support": 1200,
+          "true_positive": 1012,
+          "false_negative": 188,
+          "recall": 0.8433333333333334,
+          "ci95": [
+            0.8216755975402035,
+            0.8627999153792518
+          ]
+        },
+        "suppobox_2": {
+          "label": 1,
+          "kind": "dictionary",
+          "support": 1200,
+          "true_positive": 1066,
+          "false_negative": 134,
+          "recall": 0.8883333333333333,
+          "ci95": [
+            0.8692595337970105,
+            0.9049287890681986
+          ]
+        },
+        "suppobox_3": {
+          "label": 1,
+          "kind": "dictionary",
+          "support": 1200,
+          "true_positive": 1186,
+          "false_negative": 14,
+          "recall": 0.9883333333333333,
+          "ci95": [
+            0.9805122967086947,
+            0.9930378260359675
+          ]
+        },
+        "tranco": {
+          "label": 0,
+          "kind": "non_dga_proxy",
+          "support": 15000,
+          "false_positive": 148,
+          "true_negative": 14852,
+          "fpr": 0.009866666666666666,
+          "ci95": [
+            0.008405650110409094,
+            0.011578662550027515
+          ]
+        }
+      },
+      "by_rank_band": {
+        "1": {
+          "support": 3000,
+          "false_positive": 29,
+          "fpr": 0.009666666666666667,
+          "ci95": [
+            0.0067390263076782565,
+            0.013848431342291408
+          ]
+        },
+        "2": {
+          "support": 3000,
+          "false_positive": 17,
+          "fpr": 0.005666666666666667,
+          "ci95": [
+            0.0035410565832478284,
+            0.00905663185652444
+          ]
+        },
+        "3": {
+          "support": 3000,
+          "false_positive": 34,
+          "fpr": 0.011333333333333334,
+          "ci95": [
+            0.008121612371847138,
+            0.015794915782371438
+          ]
+        },
+        "4": {
+          "support": 3000,
+          "false_positive": 31,
+          "fpr": 0.010333333333333333,
+          "ci95": [
+            0.007289344567375226,
+            0.014629741284294003
+          ]
+        },
+        "5": {
+          "support": 3000,
+          "false_positive": 37,
+          "fpr": 0.012333333333333333,
+          "ci95": [
+            0.008961127098019293,
+            0.01695284335874863
+          ]
+        }
+      },
+      "ci_method": "nominal two-sided Wilson 95%; grouping/dependence and policy selection are not adjusted"
+    },
+    "gates": {
+      "fpr": true,
+      "character": true,
+      "dictionary_micro": true,
+      "dictionary_macro": true,
+      "eligible": true
+    }
+  },
+  "fit_performed": false,
+  "locked_holdout_records_opened": false,
+  "deployed": false,
+  "policy_protocol_sha256": "2186afb77759650c6fb64f241629ea66159bed891fb9a7a2567a9f3127bf5753",
+  "score_file_sha256": "a01ea783f3e7714170cc570eaeb67f5c1fae4a7f00845832afde465cd36724e2",
+  "score_manifest_sha256": "0620ff900132aae9b700a6bb3bac3dd0dd23eb820d19dd83e2d5700436b3ba80",
+  "no_eligible_action": "STOP; do not relax gates, retrain on policy, or open holdout",
+  "limitations": [
+    "Original wordlists are reused; unseen-word and unseen-family generalization are not established",
+    "No fresh Matsnu/Rovnix cohorts; those families occur only in historical TRAIN replay",
+    "Negative examples come from one Tranco snapshot; they are not temporally independent",
+    "Tranco is a non-DGA proxy, not evidence of safe websites",
+    "Gozi future-date inputs are offline generator parameters, not observed future traffic",
+    "Legacy pretraining and historical seed/time metadata remain unknown",
+    "Old validation/test/diagnostics and discussed domains are regression only, not V3 selection data",
+    "Encoder SCORE_THRESHOLD 0.5 is inherited legacy metadata, not a V3 threshold",
+    "Scores are not assumed to be calibrated probabilities",
+    "One seed and FPR point estimate <=1% do not establish stability or enterprise FPR guarantees",
+    "No deployment is authorized in this learning session",
+    "Policy-validation metrics are used for selection and are not independent final evidence",
+    "Wilson intervals do not adjust generator grouping, dependence or threshold selection",
+    "Dictionary macro and micro are equal on the current six equally sized source-variant cohorts; variants are not independent malware families",
+    "Downstream scoring must cast to float64 before >= to preserve nextafter threshold cuts"
+  ],
+  "winner_freeze_sha256": "b057e0d59a8cb0173ebd6873dadfd9864fd4130ff19af0a29c5fa8c4a9cefd30"
+}

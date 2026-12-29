@@ -1,0 +1,11 @@
+{
+  "hashes": {
+    "model": "918d5d14792a508033f0f22d1acc0ce35da1caba58aae0e28d85acf1ce51a1a2",
+    "encoder_source": "92705ef08c11c7c6283b7dad84ff87a9a3adce4dff86ed83dbee1c5eb23f9cd9",
+    "freeze": "b057e0d59a8cb0173ebd6873dadfd9864fd4130ff19af0a29c5fa8c4a9cefd30"
+  },
+  "encoder_constants_sha256": "e141d56f74641ec77f4b44ec2615428dc3213c7fdfb2d860e0a6e18e7268753a",
+  "threshold": 0.883524000644684,
+  "threshold_hex": "0x1.c45d420000001p-1",
+  "source_verified_without_inference": true
+}

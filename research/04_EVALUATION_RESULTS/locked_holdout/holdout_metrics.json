@@ -1,0 +1,202 @@
+{
+  "threshold": 0.883524000644684,
+  "threshold_hex": "0x1.c45d420000001p-1",
+  "confusion_matrix": {
+    "true_negative": 14870,
+    "false_positive": 130,
+    "false_negative": 903,
+    "true_positive": 8697
+  },
+  "non_dga_proxy": {
+    "support": 15000,
+    "false_positive": 130,
+    "fpr": 0.008666666666666666,
+    "ci95": [
+      0.007303996130864904,
+      0.01028093100561739
+    ]
+  },
+  "character": {
+    "support": 2400,
+    "true_positive": 2359,
+    "recall": 0.9829166666666667,
+    "ci95": [
+      0.9769076518627232,
+      0.9873822315213469
+    ]
+  },
+  "dictionary": {
+    "support": 7200,
+    "true_positive": 6338,
+    "micro_recall": 0.8802777777777778,
+    "macro_recall": 0.8802777777777778,
+    "macro_exact": {
+      "numerator": 3169,
+      "denominator": 3600
+    },
+    "micro_ci95": [
+      0.8725756703579416,
+      0.8875743178535495
+    ],
+    "macro_ci95": null,
+    "macro_ci_note": "Mean of source-variant recalls; no binomial CI invented for the macro statistic"
+  },
+  "by_family": {
+    "alureon": {
+      "label": 1,
+      "kind": "character",
+      "support": 1200,
+      "true_positive": 1169,
+      "false_negative": 31,
+      "recall": 0.9741666666666666,
+      "ci95": [
+        0.9635654763400676,
+        0.9817417247550053
+      ]
+    },
+    "cryptolocker": {
+      "label": 1,
+      "kind": "character",
+      "support": 1200,
+      "true_positive": 1190,
+      "false_negative": 10,
+      "recall": 0.9916666666666667,
+      "ci95": [
+        0.9847282563176801,
+        0.9954672597562971
+      ]
+    },
+    "gozi_gpl": {
+      "label": 1,
+      "kind": "dictionary",
+      "support": 1200,
+      "true_positive": 1170,
+      "false_negative": 30,
+      "recall": 0.975,
+      "ci95": [
+        0.9645356400225766,
+        0.982432909404825
+      ]
+    },
+    "gozi_luther": {
+      "label": 1,
+      "kind": "dictionary",
+      "support": 1200,
+      "true_positive": 1021,
+      "false_negative": 179,
+      "recall": 0.8508333333333333,
+      "ci95": [
+        0.8295583719606348,
+        0.8698692759497795
+      ]
+    },
+    "gozi_rfc4343": {
+      "label": 1,
+      "kind": "dictionary",
+      "support": 1200,
+      "true_positive": 887,
+      "false_negative": 313,
+      "recall": 0.7391666666666666,
+      "ci95": [
+        0.7135880641646704,
+        0.7632189072136879
+      ]
+    },
+    "suppobox_1": {
+      "label": 1,
+      "kind": "dictionary",
+      "support": 1200,
+      "true_positive": 1006,
+      "false_negative": 194,
+      "recall": 0.8383333333333334,
+      "ci95": [
+        0.816429598808171,
+        0.8580778241173118
+      ]
+    },
+    "suppobox_2": {
+      "label": 1,
+      "kind": "dictionary",
+      "support": 1200,
+      "true_positive": 1070,
+      "false_negative": 130,
+      "recall": 0.8916666666666667,
+      "ci95": [
+        0.8728156133744084,
+        0.9080181028201159
+      ]
+    },
+    "suppobox_3": {
+      "label": 1,
+      "kind": "dictionary",
+      "support": 1200,
+      "true_positive": 1184,
+      "false_negative": 16,
+      "recall": 0.9866666666666667,
+      "ci95": [
+        0.9784510521095886,
+        0.991776373970416
+      ]
+    },
+    "tranco": {
+      "label": 0,
+      "kind": "non_dga_proxy",
+      "support": 15000,
+      "false_positive": 130,
+      "true_negative": 14870,
+      "fpr": 0.008666666666666666,
+      "ci95": [
+        0.007303996130864904,
+        0.01028093100561739
+      ]
+    }
+  },
+  "by_rank_band": {
+    "1": {
+      "support": 3000,
+      "false_positive": 29,
+      "fpr": 0.009666666666666667,
+      "ci95": [
+        0.0067390263076782565,
+        0.013848431342291408
+      ]
+    },
+    "2": {
+      "support": 3000,
+      "false_positive": 26,
+      "fpr": 0.008666666666666666,
+      "ci95": [
+        0.005921269051362266,
+        0.012668746296058048
+      ]
+    },
+    "3": {
+      "support": 3000,
+      "false_positive": 22,
+      "fpr": 0.007333333333333333,
+      "ci95": [
+        0.004847868521937734,
+        0.011078890422083449
+      ]
+    },
+    "4": {
+      "support": 3000,
+      "false_positive": 28,
+      "fpr": 0.009333333333333334,
+      "ci95": [
+        0.0064653588228406,
+        0.01345628472627928
+      ]
+    },
+    "5": {
+      "support": 3000,
+      "false_positive": 25,
+      "fpr": 0.008333333333333333,
+      "ci95": [
+        0.005650966062941269,
+        0.012273235183629263
+      ]
+    }
+  },
+  "ci_method": "nominal two-sided Wilson 95%; grouping/dependence and policy selection are not adjusted"
+}

@@ -1,0 +1,69 @@
+{
+  "counts": {
+    "train": {
+      "rows": 258414,
+      "labels": {
+        "1": 129604,
+        "0": 128810
+      },
+      "kinds": {
+        "character": 32932,
+        "dictionary": 96672,
+        "non_dga_proxy": 128810
+      },
+      "origins": {
+        "new_generation": 48000,
+        "new_proxy_snapshot": 48000,
+        "historical_train_replay": 162414
+      }
+    },
+    "dev": {
+      "rows": 24600,
+      "labels": {
+        "1": 9600,
+        "0": 15000
+      },
+      "kinds": {
+        "character": 2400,
+        "dictionary": 7200,
+        "non_dga_proxy": 15000
+      },
+      "origins": {
+        "new_generation": 9600,
+        "new_proxy_snapshot": 15000
+      }
+    },
+    "policy_validation": {
+      "rows": 24600,
+      "labels": {
+        "1": 9600,
+        "0": 15000
+      },
+      "kinds": {
+        "character": 2400,
+        "dictionary": 7200,
+        "non_dga_proxy": 15000
+      },
+      "origins": {
+        "new_generation": 9600,
+        "new_proxy_snapshot": 15000
+      }
+    },
+    "locked_holdout": {
+      "rows": 24600,
+      "labels": {
+        "1": 9600,
+        "0": 15000
+      },
+      "kinds": {
+        "character": 2400,
+        "dictionary": 7200,
+        "non_dga_proxy": 15000
+      },
+      "origins": {
+        "new_generation": 9600,
+        "new_proxy_snapshot": 15000
+      }
+    }
+  }
+}

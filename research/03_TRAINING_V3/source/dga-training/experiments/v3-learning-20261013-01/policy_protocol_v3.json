@@ -1,0 +1,194 @@
+{
+  "session_id": "v3-learning-20261013-01",
+  "status": "FROZEN_POLICY_RULES_BEFORE_SCORING",
+  "inference_performed": false,
+  "threshold_selected": false,
+  "no_fit": true,
+  "holdout_access_allowed": false,
+  "deployment_allowed": false,
+  "split": "policy_validation",
+  "comparison": ">=",
+  "score_dtype": "float64",
+  "threshold_dtype": "float64",
+  "fpr_gate_numerator": 1,
+  "fpr_gate_denominator": 100,
+  "batch_size": 128,
+  "device": "CPU",
+  "threshold_cuts": "0.0 then nextafter(each distinct score,+inf); remove whole tied groups",
+  "ranking": "dictionary macro desc, micro desc, FP asc, candidate ID asc, threshold asc",
+  "threshold_tie_break": "lowest float64 representative cut after all prior criteria tie",
+  "gates": {
+    "non_dga_proxy_fpr_max": 0.01,
+    "character": "at least legacy .5 on this exact policy cohort",
+    "dictionary_micro": "at least V2 fixed threshold on this exact policy cohort",
+    "dictionary_macro": "at least V2 fixed threshold using exact mean per source variant"
+  },
+  "selection_script_sha256": "15ee32947a0b60b4b4e180e769885b8c4726f33b993a0b9792b558f732fed2c1",
+  "training_protocol_path": "dga-training/experiments/v3-learning-20261013-01/training_protocol_v3.json",
+  "training_protocol_sha256": "60edd33b1c34eb0ec8a216b07ec898582a3fbc750087c9768ea4b2cff1e3cdeb",
+  "policy_path": "dga-training/data/fresh-v3-20261012-02/policy_validation.jsonl",
+  "policy_sha256": "febea7a5d7646e3db19f3136ed74e0283c83594e2377bb6796934011a809302a",
+  "expected_policy_counts": {
+    "rows": 24600,
+    "labels": {
+      "1": 9600,
+      "0": 15000
+    },
+    "kinds": {
+      "character": 2400,
+      "dictionary": 7200,
+      "non_dga_proxy": 15000
+    },
+    "families": {
+      "alureon": 1200,
+      "cryptolocker": 1200,
+      "gozi_gpl": 1200,
+      "gozi_luther": 1200,
+      "gozi_rfc4343": 1200,
+      "suppobox_1": 1200,
+      "suppobox_2": 1200,
+      "suppobox_3": 1200,
+      "tranco": 15000
+    },
+    "origins": {
+      "new_generation": 9600,
+      "new_proxy_snapshot": 15000
+    },
+    "known_generation_groups": 1581
+  },
+  "encoder_source": "Hcriffin-main_wDGAv1/Hcriffin-main/containers-data/DGA/predictDGA.py",
+  "encoder_source_sha256": "92705ef08c11c7c6283b7dad84ff87a9a3adce4dff86ed83dbee1c5eb23f9cd9",
+  "encoder_sha256": "e141d56f74641ec77f4b44ec2615428dc3213c7fdfb2d860e0a6e18e7268753a",
+  "baseline_thresholds": {
+    "legacy": 0.5,
+    "v2": 0.9293439388275148
+  },
+  "candidate_ids": [
+    "original_control",
+    "original_balanced_kinds",
+    "v2_balanced_kinds"
+  ],
+  "models": {
+    "legacy": {
+      "path": "Hcriffin-main_wDGAv1/Hcriffin-main/containers-data/DGA/trained_model_7_2_1.h5",
+      "sha256": "533bc07ffdcec8ce7d1f3b8b44104bfac3dc864fd097d110c200b9c13fc020cd"
+    },
+    "v2": {
+      "path": "dga-training/packages/candidate-v2/candidate_model.h5",
+      "sha256": "bbeb358871732a4bf285064774a2dc1496d5057a37c3e65776fa61a44e2456db"
+    },
+    "original_control": {
+      "path": "dga-training/experiments/v3-learning-20261013-01/runs/original_control/candidate_model.h5",
+      "sha256": "c6c647ba7c57a2a0d43ea5e2ec9ea48beb14273a981e5b7d529ad4f57fe6c7a7",
+      "summary_path": "dga-training/experiments/v3-learning-20261013-01/runs/original_control/training_summary.json",
+      "epoch_log_path": "dga-training/experiments/v3-learning-20261013-01/runs/original_control/epoch_log.jsonl",
+      "selected_checkpoint_path": "dga-training/experiments/v3-learning-20261013-01/runs/original_control/checkpoints/epoch-11.h5"
+    },
+    "original_balanced_kinds": {
+      "path": "dga-training/experiments/v3-learning-20261013-01/runs/original_balanced_kinds/candidate_model.h5",
+      "sha256": "918d5d14792a508033f0f22d1acc0ce35da1caba58aae0e28d85acf1ce51a1a2",
+      "summary_path": "dga-training/experiments/v3-learning-20261013-01/runs/original_balanced_kinds/training_summary.json",
+      "epoch_log_path": "dga-training/experiments/v3-learning-20261013-01/runs/original_balanced_kinds/epoch_log.jsonl",
+      "selected_checkpoint_path": "dga-training/experiments/v3-learning-20261013-01/runs/original_balanced_kinds/checkpoints/epoch-15.h5"
+    },
+    "v2_balanced_kinds": {
+      "path": "dga-training/experiments/v3-learning-20261013-01/runs/v2_balanced_kinds/candidate_model.h5",
+      "sha256": "833cd27a99fac7bce674a85d62e49acbf6eef263153313b1307e68b207711810",
+      "summary_path": "dga-training/experiments/v3-learning-20261013-01/runs/v2_balanced_kinds/training_summary.json",
+      "epoch_log_path": "dga-training/experiments/v3-learning-20261013-01/runs/v2_balanced_kinds/epoch_log.jsonl",
+      "selected_checkpoint_path": "dga-training/experiments/v3-learning-20261013-01/runs/v2_balanced_kinds/checkpoints/epoch-04.h5"
+    }
+  },
+  "pinned_artifacts": [
+    {
+      "path": "dga-training/experiments/v3-learning-20261013-01/training_protocol_v3.json",
+      "sha256": "60edd33b1c34eb0ec8a216b07ec898582a3fbc750087c9768ea4b2cff1e3cdeb"
+    },
+    {
+      "path": "dga-training/experiments/v3-learning-20261013-01/train_v3.py",
+      "sha256": "6a7c03f2152cb785add364c33fa1fa611eb3cba01a37b5f499e475b76b0bdf66"
+    },
+    {
+      "path": "dga-training/experiments/v3-learning-20261013-01/runs/original_control/training_summary.json",
+      "sha256": "d92b9a6617893deffff87ffa102ffba96c0c31ab07794cf80736658149d9570f"
+    },
+    {
+      "path": "dga-training/experiments/v3-learning-20261013-01/runs/original_control/epoch_log.jsonl",
+      "sha256": "9836badc888d94a7d2cb957bd6c1e280fa32e407bd6ddb5fee837676e61bde7d"
+    },
+    {
+      "path": "dga-training/experiments/v3-learning-20261013-01/runs/original_balanced_kinds/training_summary.json",
+      "sha256": "2f5be8f2642c12e62f1410f8adc77e8d566256817db415a8df87a14f99fb1253"
+    },
+    {
+      "path": "dga-training/experiments/v3-learning-20261013-01/runs/original_balanced_kinds/epoch_log.jsonl",
+      "sha256": "c0a271a1b898af4f5c6493a1bba510a10c81d334028595e0f7f7fc4deffa0a4f"
+    },
+    {
+      "path": "dga-training/experiments/v3-learning-20261013-01/runs/v2_balanced_kinds/training_summary.json",
+      "sha256": "930f70ad0202fa942498ff57a70f3aa4a74ac8fcb9db8956f4889c7b8bd999df"
+    },
+    {
+      "path": "dga-training/experiments/v3-learning-20261013-01/runs/v2_balanced_kinds/epoch_log.jsonl",
+      "sha256": "588f075b485da9bd727b0bd198618e776709a09022f95ee3bd5d5a0b2e1c799d"
+    }
+  ],
+  "score_output_name": "scores-v3-20261014-01",
+  "selection_output_name": "selection-v3-20261014-01",
+  "holdout_metadata": {
+    "path": "dga-training/data/fresh-v3-20261012-02/locked_holdout.jsonl",
+    "sha256": "291bf48c424c0213dcf34470c69010488efa4231332cc9fa2760f535afe09478",
+    "counts": {
+      "rows": 24600,
+      "labels": {
+        "1": 9600,
+        "0": 15000
+      },
+      "kinds": {
+        "character": 2400,
+        "dictionary": 7200,
+        "non_dga_proxy": 15000
+      },
+      "families": {
+        "alureon": 1200,
+        "cryptolocker": 1200,
+        "gozi_gpl": 1200,
+        "gozi_luther": 1200,
+        "gozi_rfc4343": 1200,
+        "suppobox_1": 1200,
+        "suppobox_2": 1200,
+        "suppobox_3": 1200,
+        "tranco": 15000
+      },
+      "origins": {
+        "new_generation": 9600,
+        "new_proxy_snapshot": 15000
+      },
+      "known_generation_groups": 1554
+    }
+  },
+  "confidence_intervals": {
+    "method": "nominal two-sided Wilson 95% for binomial proportions",
+    "macro": "not a binomial proportion; no fabricated macro CI",
+    "gate": "point estimate only; interval upper bound does not change the <=1% gate"
+  },
+  "paired_comparisons": "compare each eligible candidate with legacy and V2 at fixed anchors; report rescue/regression by kind and source variant",
+  "no_eligible_action": "STOP; no winner freeze, no gate relaxation, no retraining or holdout evaluation",
+  "limitations": [
+    "Original wordlists are reused; unseen-word and unseen-family generalization are not established",
+    "No fresh Matsnu/Rovnix cohorts; those families occur only in historical TRAIN replay",
+    "Negative examples come from one Tranco snapshot; they are not temporally independent",
+    "Tranco is a non-DGA proxy, not evidence of safe websites",
+    "Gozi future-date inputs are offline generator parameters, not observed future traffic",
+    "Legacy pretraining and historical seed/time metadata remain unknown",
+    "Old validation/test/diagnostics and discussed domains are regression only, not V3 selection data",
+    "Encoder SCORE_THRESHOLD 0.5 is inherited legacy metadata, not a V3 threshold",
+    "Scores are not assumed to be calibrated probabilities",
+    "One seed and FPR point estimate <=1% do not establish stability or enterprise FPR guarantees",
+    "No deployment is authorized in this learning session",
+    "Policy-validation metrics are used for selection and are not independent final evidence",
+    "Wilson intervals do not adjust generator grouping, dependence or threshold selection",
+    "Dictionary macro and micro are equal on the current six equally sized source-variant cohorts; variants are not independent malware families",
+    "Downstream scoring must cast to float64 before >= to preserve nextafter threshold cuts"
+  ]
+}

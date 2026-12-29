@@ -1,0 +1,236 @@
+# DERIVED TEXT FOR REVIEW ONLY. The marked assignment is intentionally incomplete.
+# The omitted values are required by the original checks. Do not execute this excerpt.
+"""Offline V3 preflight only: no TensorFlow, inference, training or deployment.
+
+Historical data are read-only. New output directories are exclusive. The SQLite
+ledger records known local exclusions, NOT the unknown legacy pretraining set.
+"""
+import argparse
+import json
+import sqlite3
+from collections import Counter
+from datetime import datetime, timezone
+from pathlib import Path
+
+from common import MODEL, SOURCE_DIR, digest, encoder_contract, normalize, compatible, write_json
+from prepare_data import read_family, read_tranco, TRANCO_FILE
+
+ROOT = Path(__file__).resolve().parent
+KNOWN = ("matsnu", "suppobox_1", "suppobox_2", "suppobox_3", "gozi_rfc4343",
+         "gozi_gpl", "gozi_luther", "rovnix", "alureon", "cryptolocker")
+TRAIN, EVALUATED, QUARANTINED, MANUAL = 1, 2, 4, 8
+MANUAL_DOMAINS = <four manual exclusion values withheld>
+
+
+def group_key(domain):
+    """Conservative final-suffix stripping; deliberately NOT PSL/eTLD+1."""
+    return domain.rsplit(".", 1)[0]
+
+
+def initialize(db):
+    for table in ("domains", "host_groups"):
+        db.execute(f"CREATE TABLE {table} (name TEXT PRIMARY KEY, flags INTEGER NOT NULL)")
+
+
+def add_rows(db, rows, flags):
+    domains = {normalize(row["domain"]) for row in rows}
+    for table, names in (("domains", domains), ("host_groups", {group_key(d) for d in domains})):
+        db.executemany(f"INSERT INTO {table} VALUES (?, ?) ON CONFLICT(name) "
+                       "DO UPDATE SET flags = flags | excluded.flags", ((d, flags) for d in names))
+
+
+def reject_historical(db, domain, replay=False):
+    """Only explicitly tagged old TRAIN replay is eligible; evaluated wins."""
+    values = []
+    for table, key in (("domains", domain), ("host_groups", group_key(domain))):
+        row = db.execute(f"SELECT flags FROM {table} WHERE name=?", (key,)).fetchone()
+        values.append(row[0] if row else 0)
+    flags = values[0] | values[1]
+    return bool(flags & (EVALUATED | QUARANTINED | MANUAL) or (flags & TRAIN and not replay))
+
+
+def balanced_kind_weights(rows):
+    """Mean weight 1, mass .50 non-DGA/.25 character/.25 dictionary.
+
+Within each positive kind, allocate equal mass to each family. This is a
+proposed experiment, not evidence that reweighting fixes V2 regressions.
+"""
+    counts = Counter((r["kind"], r["family"]) for r in rows if r["label"] == 1)
+    negative = sum(r["label"] == 0 for r in rows)
+    families = {kind: sum(k == kind for k, _ in counts) for kind in ("character", "dictionary")}
+    if not negative or not all(families.values()):
+        raise ValueError("Need non-DGA, character and dictionary examples")
+    if any(kind not in families for kind, _ in counts):
+        raise ValueError("Unexpected positive kind")
+    n = len(rows)
+    return [n * .5 / negative if r["label"] == 0 else
+            n * .25 / families[r["kind"]] / counts[(r["kind"], r["family"])] for r in rows]
+
+
+def load(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def jsonl(path):
+    with path.open(encoding="utf-8") as stream:
+        for line in stream:
+            if line.strip():
+                yield json.loads(line)
+
+
+def check_hash(path, expected):
+    actual = digest(path)
+    if actual != expected:
+        raise ValueError(f"SHA-256 mismatch: {path}")
+    return actual
+
+
+def prepare(output):
+    output = output.resolve()
+    if not output.is_relative_to(ROOT) or output == ROOT:
+        raise ValueError("Output must be a new child directory of dga-training")
+    if output.exists():
+        raise FileExistsError(f"Refusing to overwrite {output}")
+    contract = encoder_contract()
+    manifest_paths = [ROOT / "data" / x / "manifest.json" for x in
+                      ("pilot-v1", "additional-holdout-v1", "expanded-v2")]
+    manifests = {p.parent.name: load(p) for p in manifest_paths}
+    inputs = {p.relative_to(ROOT).as_posix(): digest(p) for p in manifest_paths}
+    # Validate published split hashes BEFORE constructing the exclusion ledger.
+    historical = []
+    for folder, names in (("pilot-v1", ("train", "validation", "test", "quarantine")),
+                          ("additional-holdout-v1", ("holdout",)),
+                          ("expanded-v2", ("train", "validation", "test", "diagnostic"))):
+        manifest = manifests[folder]
+        for name in names:
+            path = ROOT / "data" / folder / f"{name}.jsonl"
+            sha = check_hash(path, manifest["files"][path.name])
+            inputs[path.relative_to(ROOT).as_posix()] = sha
+            historical.append((path, TRAIN if name == "train" else
+                               QUARANTINED if name == "quarantine" else EVALUATED))
+    v2 = ROOT / "packages" / "candidate-v2"
+    bundle = load(v2 / "bundle.json")
+    legacy_sha = check_hash(MODEL, manifests["expanded-v2"]["protected_sha256"][str(MODEL.resolve())])
+    v2_sha = check_hash(v2 / bundle["model_file"], bundle["model_sha256"])
+    inputs["packages/candidate-v2/bundle.json"] = digest(v2 / "bundle.json")
+    inputs["packages/candidate-v2/" + bundle["model_file"]] = v2_sha
+    raw_sources = {}
+    # Reconstruct the V2 quarantine that was counted but not exported as JSONL.
+    provenance_path = ROOT / "sources" / "umudga-v2" / "provenance.json"
+    provenance = load(provenance_path)
+    check_hash(provenance_path, manifests["expanded-v2"]["provenance_sha256"])
+    inputs[provenance_path.relative_to(ROOT).as_posix()] = digest(provenance_path)
+    positive_counts = Counter()
+    for family in KNOWN:
+        path = SOURCE_DIR / "matsnu_1000000.txt" if family == "matsnu" else (
+            provenance_path.parent / provenance["files"][family]["local_name"])
+        raw_sources[str(path.resolve())] = check_hash(
+            path, manifests["expanded-v2"]["source_sha256"][str(path.resolve())])
+        domains, _ = read_family(path, contract)
+        positive_counts.update({group_key(d) for d in domains})
+    negative_path = SOURCE_DIR / TRANCO_FILE
+    raw_sources[str(negative_path.resolve())] = check_hash(
+        negative_path, manifests["expanded-v2"]["source_sha256"][str(negative_path.resolve())])
+    negatives, _ = read_tranco(negative_path, contract)
+    negative_groups = {group_key(d) for d in negatives}
+    conflicts = (set(positive_counts) & negative_groups) | {g for g, n in positive_counts.items() if n > 1}
+    if len(conflicts) != manifests["expanded-v2"]["conflicting_host_label_groups_quarantined"]:
+        raise ValueError("Reconstructed V2 quarantine count differs")
+    del positive_counts, negatives, negative_groups, domains
+    output.mkdir(parents=True, exist_ok=False)
+    with sqlite3.connect(output / "historical_exclusions.sqlite") as db:
+        initialize(db)
+        counts = {}
+        for path, flags in historical:
+            rows = list(jsonl(path))
+            for row in rows:
+                domain = normalize(row["domain"])
+                if not compatible(domain, contract):
+                    raise ValueError(f"Historical encoder incompatibility: {path}")
+            add_rows(db, rows, flags)
+            counts[path.relative_to(ROOT).as_posix()] = {"rows": len(rows), "flags": flags,
+                "kinds": dict(Counter(r.get("kind", "quarantine") for r in rows))}
+        db.executemany("INSERT INTO host_groups VALUES (?, ?) ON CONFLICT(name) "
+                       "DO UPDATE SET flags=flags | excluded.flags", ((g, QUARANTINED) for g in conflicts))
+        add_rows(db, ({"domain": d} for d in MANUAL_DOMAINS), MANUAL)
+        ledger = {table: db.execute(f"SELECT count(*) FROM {table}").fetchone()[0]
+                  for table in ("domains", "host_groups")}
+    train_counts = counts["data/expanded-v2/train.jsonl"]["kinds"]
+    positive_families = manifests["expanded-v2"]["splits"]["train"]["families"]
+    dictionary_families = sum(f not in ("tranco", "alureon", "cryptolocker") for f in positive_families)
+    total_positive_families = len(positive_families) - 1
+    protocol = {"status": "DRAFT_NOT_TRAIN_AUTHORIZATION", "training_started": False,
+        "deployment_allowed": False, "encoder": contract,
+        "baselines": {"legacy_sha256": legacy_sha, "v2_sha256": v2_sha, "v2_threshold": bundle["threshold"]},
+        "candidate_limit": 3, "epochs_max": 15, "patience": 3, "batch_size": 128,
+        "optimizer": "Adam", "loss": "binary_crossentropy", "seed": 20261015,
+        "dev_weights_common_to_all_candidates": {"non_dga": .50, "character": .25, "dictionary": .25},
+        "candidates": [
+            {"id": "original_control", "initialization": "legacy", "lr": .0001,
+             "loss_mass": "V2 recipe: non-DGA .50, DGA .50 equally per source variant"},
+            {"id": "original_balanced_kinds", "initialization": "legacy", "lr": .0001,
+             "loss_mass": {"non_dga": .50, "character": .25, "dictionary": .25}},
+            {"id": "v2_balanced_kinds", "initialization": "v2", "lr": .00005,
+             "loss_mass": {"non_dga": .50, "character": .25, "dictionary": .25}}],
+        "split_roles": {"train": "fit only; explicitly permitted historical TRAIN replay plus new rows",
+            "dev": "checkpoint/early stopping; new generation groups",
+            "policy_validation": "threshold/candidate selection; new generation groups",
+            "locked_holdout": "evaluate frozen winner once; no tuning or retraining on its examples"},
+        "proposed_gates": {"non_dga_proxy_fpr_max": .01,
+            "character_recall_min": "legacy fixed .5 on SAME fresh policy-validation set",
+            "dictionary_micro_and_macro_min": "V2 frozen threshold on SAME fresh policy-validation set"},
+        "selection": "Among feasible candidates: highest dictionary macro recall, then micro, lower FPR, candidate id",
+        "if_no_candidate_eligible": "STOP; report failure, do not silently relax gates",
+        "freeze_before_holdout": ["source/split hashes", "checkpoint hash", "float64 threshold",
+            "comparison >=", "encoder hash", "selection code hash", "predeclared cohorts"],
+        "limitations": ["Historical legacy pretraining is unknown",
+            "Host groups are not PSL/word/seed/date groups",
+            "No unseen-word or unseen-family claim without explicit separate holdout",
+            "1% is this experiment's point-estimate target, not an enterprise guarantee"]}
+    write_json(output / "experiment_draft.json", protocol)
+    result = {"status": "NOT_READY_NEW_DATA_REQUIRED", "training_started": False,
+        "created_utc": datetime.now(timezone.utc).isoformat(), "input_sha256": inputs,
+        "raw_source_sha256": raw_sources, "script_sha256": digest(__file__),
+        "historical_counts": counts, "ledger_counts": ledger, "v2_quarantine_groups": len(conflicts),
+        "v2_train_counts": train_counts,
+        "v2_loss_mass_from_recipe": {"non_dga": .5,
+            "dictionary": .5 * dictionary_families / total_positive_families,
+            "character": .5 * (total_positive_families - dictionary_families) / total_positive_families},
+        "missing": ["new data with reviewed generation/collection provenance",
+            "group-disjoint train/dev/policy-validation/locked-holdout",
+            "new negatives with provenance (proxy labels explicit)",
+            "reviewed/frozen final protocol and separate approval to train"],
+        "unknown": ["legacy original pretraining", "old corpus generation seed/time/wordlist metadata"],
+        "outputs_sha256": {name: digest(output / name) for name in
+            ("historical_exclusions.sqlite", "experiment_draft.json")}}
+    write_json(output / "preflight.json", result)
+    with (output / "BAO_CAO_CHUAN_BI_V3.md").open("x", encoding="utf-8") as stream:
+        stream.write("# Chuẩn bị V3 — chưa train, chưa triển khai\n\n"
+            f"Đã kiểm tra hash và lập ledger {ledger['domains']:,} domain, "
+            f"{ledger['host_groups']:,} nhóm bỏ hậu tố cuối; phục hồi {len(conflicts)} nhóm quarantine V2.\n\n"
+            "Không coi những nhóm này là PSL, nhóm từ, seed hoặc thời gian. Ledger chỉ bao phủ "
+            "dữ liệu local đã biết, không chứng minh không trùng lịch sử pretraining legacy.\n\n"
+            "V2 có loss mass non-DGA 50%, dictionary 40%, character 10%. V3 đề xuất thử "
+            "50%/25%/25% và giữ một control recipe V2. Đây là giả thuyết, không phải kết luận nguyên nhân.\n\n"
+            "Trạng thái: NOT_READY_NEW_DATA_REQUIRED. Dữ liệu mới chưa thu thập; không tạo "
+            "holdout giả từ corpus cũ. Đọc [hướng dẫn V3](../../HUONG_DAN_V3.md) và experiment_draft.json.\n\n"
+            "Các tập validation/test/diagnostic cũ và ví dụ thầy đã xem chỉ dùng regression, "
+            "không dùng train hoặc lựa chọn V3. Có thể replay train V2 được ghi rõ, nhưng không "
+            "được gọi replay đó là dữ liệu mới. Không import TensorFlow hoặc truy cập DNS/Docker/Elasticsearch.\n")
+    # Ensure inputs did not change while building the ledger.
+    for relative, expected in inputs.items():
+        check_hash(ROOT / relative, expected)
+    for absolute, expected in raw_sources.items():
+        check_hash(Path(absolute), expected)
+    check_hash(MODEL, legacy_sha)
+    # Exclusive output is inspectable even if interrupted; only this marker confirms completion.
+    write_json(output / "checksums.json", {p.name: digest(p) for p in output.iterdir() if p.is_file()})
+    return {"output": str(output), "status": result["status"], "ledger_counts": ledger,
+            "v2_quarantine_groups": len(conflicts), "training_started": False}
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    print(json.dumps(prepare(args.output), ensure_ascii=False))

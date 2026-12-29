@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 618" width="1100" height="618" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>From a DNS query to an analyst view</title>
+<desc>Suricata captures network DNS queries. Logstash ingests EVE JSON. The worker reads Elasticsearch queries, groups names, scores supported names, and writes a separate result index for Kibana Discover.</desc>
+<rect x="0" y="0" width="1100" height="618" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="10" height="100" rx="0" fill="#006B62" stroke="none" stroke-width="1"/>
+<text x="40" y="36" fill="#006B62" font-size="18" font-weight="700" text-anchor="start">NETWORK SECURITY    /    HISTORICAL INTEGRATION</text>
+<text x="40" y="82" fill="#102B46" font-size="35" font-weight="700" text-anchor="start">From a DNS query to an analyst view</text>
+<text x="1060" y="36" fill="#456078" font-size="18" font-weight="700" text-anchor="end">HCRiffin    /    01</text>
+<text x="40" y="136" fill="#456078" font-size="18" font-weight="700" text-anchor="start">01   COLLECT AND INDEX</text>
+<rect x="40" y="155" width="300" height="88" rx="12" fill="#EFF5FA" stroke="none" stroke-width="1"/>
+<text x="60" y="190" fill="#102B46" font-size="23" font-weight="700" text-anchor="start">Suricata IDS</text>
+<text x="60" y="221" fill="#456078" font-size="19" font-weight="400" text-anchor="start">Observe DNS traffic</text>
+<rect x="400" y="155" width="300" height="88" rx="12" fill="#EFF5FA" stroke="none" stroke-width="1"/>
+<text x="420" y="190" fill="#102B46" font-size="23" font-weight="700" text-anchor="start">Logstash</text>
+<text x="420" y="221" fill="#456078" font-size="19" font-weight="400" text-anchor="start">Parse EVE JSON and time</text>
+<rect x="760" y="155" width="300" height="88" rx="12" fill="#E6F0FF" stroke="none" stroke-width="1"/>
+<text x="780" y="190" fill="#1755AC" font-size="23" font-weight="700" text-anchor="start">Elasticsearch</text>
+<text x="780" y="221" fill="#163854" font-size="19" font-weight="400" text-anchor="start">Store DNS events</text>
+<path d="M 344 199 L 394 199" fill="none" stroke="#506A83" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 384.0 205.0 L 394 199 L 384.0 193.0 Z" fill="#506A83" stroke="#506A83" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 704 199 L 754 199" fill="none" stroke="#506A83" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 744.0 205.0 L 754 199 L 744.0 193.0 Z" fill="#506A83" stroke="#506A83" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 910 247 L 910 302" fill="none" stroke="#1755AC" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 904.0 292.0 L 910 302 L 916.0 292.0 Z" fill="#1755AC" stroke="#1755AC" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="885" y="280" fill="#1755AC" font-size="18" font-weight="700" text-anchor="end">Read queries</text>
+<text x="40" y="287" fill="#456078" font-size="18" font-weight="700" text-anchor="start">02   PROCESS EACH CLOSED WINDOW</text>
+<rect x="760" y="309" width="300" height="88" rx="12" fill="#E6F0FF" stroke="none" stroke-width="1"/>
+<text x="780" y="344" fill="#1755AC" font-size="22" font-weight="700" text-anchor="start">DGA worker</text>
+<text x="780" y="375" fill="#163854" font-size="19" font-weight="400" text-anchor="start">Group names in 60 s windows</text>
+<rect x="400" y="309" width="300" height="88" rx="12" fill="#E6F0FF" stroke="none" stroke-width="1"/>
+<text x="420" y="344" fill="#1755AC" font-size="23" font-weight="700" text-anchor="start">Preprocessing</text>
+<text x="420" y="375" fill="#163854" font-size="19" font-weight="400" text-anchor="start">Encode 82 token positions</text>
+<rect x="40" y="309" width="300" height="88" rx="12" fill="#E6F0FF" stroke="none" stroke-width="1"/>
+<text x="60" y="344" fill="#1755AC" font-size="23" font-weight="700" text-anchor="start">CNN-LSTM</text>
+<text x="60" y="375" fill="#163854" font-size="19" font-weight="400" text-anchor="start">Score supported names</text>
+<path d="M 755 353 L 706 353" fill="none" stroke="#1755AC" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 716.0 347.0 L 706 353 L 716.0 359.0 Z" fill="#1755AC" stroke="#1755AC" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 395 353 L 346 353" fill="none" stroke="#1755AC" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 356.0 347.0 L 346 353 L 356.0 359.0 Z" fill="#1755AC" stroke="#1755AC" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 190 401 L 190 463" fill="none" stroke="#006B62" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 184.0 453.0 L 190 463 L 196.0 453.0 Z" fill="#006B62" stroke="#006B62" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="298" y="443" fill="#456078" font-size="18" font-weight="700" text-anchor="start">03   CLASSIFY AND REVIEW</text>
+<rect x="40" y="469" width="300" height="88" rx="12" fill="#DCF4ED" stroke="none" stroke-width="1"/>
+<text x="60" y="504" fill="#006B62" font-size="23" font-weight="700" text-anchor="start">Frozen decision</text>
+<text x="60" y="535" fill="#163854" font-size="19" font-weight="400" text-anchor="start">Score ≥ 0.883524000644684</text>
+<rect x="400" y="469" width="300" height="88" rx="12" fill="#DCF4ED" stroke="none" stroke-width="1"/>
+<text x="420" y="504" fill="#006B62" font-size="22" font-weight="700" text-anchor="start">Elasticsearch</text>
+<text x="420" y="535" fill="#163854" font-size="19" font-weight="400" text-anchor="start">Write a separate result index</text>
+<rect x="760" y="469" width="300" height="88" rx="12" fill="#DCF4ED" stroke="none" stroke-width="1"/>
+<text x="780" y="504" fill="#006B62" font-size="23" font-weight="700" text-anchor="start">Kibana Discover</text>
+<text x="780" y="535" fill="#163854" font-size="19" font-weight="400" text-anchor="start">Inspect domain results</text>
+<path d="M 344 513 L 394 513" fill="none" stroke="#006B62" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 384.0 519.0 L 394 513 L 384.0 507.0 Z" fill="#006B62" stroke="#006B62" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 704 513 L 754 513" fill="none" stroke="#006B62" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 744.0 519.0 L 754 513 L 744.0 507.0 Z" fill="#006B62" stroke="#006B62" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="40" y="595" fill="#456078" font-size="20" font-weight="400" text-anchor="start">Unsupported names remain unscored. The monitoring path makes no automatic blocking decision.</text>
+</svg>

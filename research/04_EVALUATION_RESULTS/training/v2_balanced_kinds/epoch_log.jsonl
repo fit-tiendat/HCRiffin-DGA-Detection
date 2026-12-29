@@ -1,0 +1,7 @@
+{"epoch": 1, "seconds": 94.53436169999986, "loss": 0.065043605864048, "val_loss": 0.07637730240821838, "checkpoint": "epoch-01.h5", "checkpoint_sha256": "920d53c66eedc4c2aed02088ee7b6ed2680bd2534256638d0ca680e3e14336d0"}
+{"epoch": 2, "seconds": 94.73862300000019, "loss": 0.06151054799556732, "val_loss": 0.07371899485588074, "checkpoint": "epoch-02.h5", "checkpoint_sha256": "3aa287230e3850cb25687cf01145b97017f70db9d59ca79674d1d4580cb95d35"}
+{"epoch": 3, "seconds": 93.89764410000043, "loss": 0.059632427990436554, "val_loss": 0.07200972735881805, "checkpoint": "epoch-03.h5", "checkpoint_sha256": "b399faa9a0aa21e0048ad850f8ed2c98841a342aa316c9d8ed493572b0394214"}
+{"epoch": 4, "seconds": 94.34326659999988, "loss": 0.05798090249300003, "val_loss": 0.07193393260240555, "checkpoint": "epoch-04.h5", "checkpoint_sha256": "833cd27a99fac7bce674a85d62e49acbf6eef263153313b1307e68b207711810"}
+{"epoch": 5, "seconds": 95.55641600000035, "loss": 0.05681850016117096, "val_loss": 0.0723060742020607, "checkpoint": "epoch-05.h5", "checkpoint_sha256": "97cbfddef20e0626802ee37ef630b03f4daa272755be94a811edb841f96e6785"}
+{"epoch": 6, "seconds": 94.00279539999974, "loss": 0.05523506924510002, "val_loss": 0.07498003542423248, "checkpoint": "epoch-06.h5", "checkpoint_sha256": "17d2e4977ad413b4c562f6ef55ac3a9c0d8cb6ae7502357bde0afcfea298a82c"}
+{"epoch": 7, "seconds": 93.40175999999974, "loss": 0.05403650552034378, "val_loss": 0.07310514897108078, "checkpoint": "epoch-07.h5", "checkpoint_sha256": "7276ed545c6b9c34bab079d8f89e603ac4203ed2cfbec9aa52e3a6bac7bf3b90"}

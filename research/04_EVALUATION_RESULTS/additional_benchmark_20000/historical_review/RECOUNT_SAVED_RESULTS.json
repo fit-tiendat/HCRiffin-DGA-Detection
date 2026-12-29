@@ -1,0 +1,67 @@
+{
+  "verified_at_utc": "2026-10-16T10:22:49.053206+00:00",
+  "records_verified": 20000,
+  "metadata_matches_frozen_dataset": true,
+  "four_name_keys_unique": true,
+  "identity_and_float64_decision_verified": true,
+  "native_float32_promoted_scores_verified": true,
+  "dispatched_once_each": true,
+  "batch_count": 626,
+  "confusion_matrix": {
+    "FN": 797,
+    "TP": 9203,
+    "TN": 9906,
+    "FP": 94
+  },
+  "by_kind": {
+    "dictionary": {
+      "FN": 717,
+      "TP": 4283
+    },
+    "non_dga_proxy": {
+      "TN": 9906,
+      "FP": 94
+    },
+    "character": {
+      "TP": 4920,
+      "FN": 80
+    }
+  },
+  "by_source_variant": {
+    "gozi_rfc4343": {
+      "FN": 427,
+      "TP": 1239
+    },
+    "gozi_luther": {
+      "TP": 1429,
+      "FN": 238
+    },
+    "tranco_8PXYV": {
+      "TN": 9906,
+      "FP": 94
+    },
+    "alureon_dnschanger": {
+      "TP": 2443,
+      "FN": 57
+    },
+    "gozi_gpl": {
+      "TP": 1615,
+      "FN": 52
+    },
+    "cryptolocker": {
+      "TP": 2477,
+      "FN": 23
+    }
+  },
+  "character_recall": 0.984,
+  "dictionary_recall": 0.8566,
+  "overall_dga_recall": 0.9203,
+  "proxy_fpr": 0.0094,
+  "proxy_fpr_wilson95_nominal": [
+    0.007688088248246492,
+    0.011488690953061383
+  ],
+  "no_model_execution": true,
+  "original_holdout_not_read": true,
+  "note": "Decisions/counts recomputed only from saved scores and frozen reference labels. Historical membership checks reviewed via Ubuntu code/metadata, not rerun here."
+}

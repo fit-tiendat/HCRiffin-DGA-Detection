@@ -1,0 +1,14 @@
+# Preserve byte identity, also for native CRLF originals.
+* -text -filter -ident !eol !working-tree-encoding
+research/** -text -filter -ident !eol !working-tree-encoding
+LICENSES/** -text -filter -ident !eol !working-tree-encoding
+publication/derived/** -text -filter -ident !eol !working-tree-encoding
+publication/PUBLIC_MANIFEST_SHA256.csv -text -filter -ident !eol !working-tree-encoding
+publication/PUBLIC_SOURCE_MAP.csv -text -filter -ident !eol !working-tree-encoding
+README.md text eol=lf
+docs/** text eol=lf
+integration/** text eol=lf
+*.png -text -diff
+*.jpg -text -diff
+*.pdf -text -diff
+assets/** -text -filter -ident !eol !working-tree-encoding

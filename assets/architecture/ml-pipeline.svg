@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 672" width="1100" height="672" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>Where selection ends and evaluation begins</title>
+<desc>The training split fits three models. Development selects epochs. Policy validation selects a model and threshold. The frozen pair is used separately for the locked holdout, a later benchmark and integration.</desc>
+<rect x="0" y="0" width="1100" height="672" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="10" height="100" rx="0" fill="#006B62" stroke="none" stroke-width="1"/>
+<text x="40" y="36" fill="#006B62" font-size="18" font-weight="700" text-anchor="start">RESEARCH DESIGN    /    V3</text>
+<text x="40" y="82" fill="#102B46" font-size="35" font-weight="700" text-anchor="start">Where selection ends and evaluation begins</text>
+<text x="1060" y="36" fill="#456078" font-size="18" font-weight="700" text-anchor="end">HCRiffin    /    03</text>
+<rect x="40" y="122" width="300" height="86" rx="12" fill="#EFF5FA" stroke="none" stroke-width="1"/>
+<text x="60" y="157" fill="#102B46" font-size="23" font-weight="700" text-anchor="start">Source cohorts</text>
+<text x="60" y="188" fill="#456078" font-size="19" font-weight="400" text-anchor="start">DGA, proxy and replay</text>
+<rect x="400" y="122" width="300" height="86" rx="12" fill="#EFF5FA" stroke="none" stroke-width="1"/>
+<text x="420" y="157" fill="#102B46" font-size="23" font-weight="700" text-anchor="start">Prepare names</text>
+<text x="420" y="188" fill="#456078" font-size="19" font-weight="400" text-anchor="start">Normalize and deduplicate</text>
+<rect x="760" y="122" width="300" height="86" rx="12" fill="#EFF5FA" stroke="none" stroke-width="1"/>
+<text x="780" y="157" fill="#102B46" font-size="23" font-weight="700" text-anchor="start">Assign splits</text>
+<text x="780" y="188" fill="#456078" font-size="19" font-weight="400" text-anchor="start">Exclude historical overlaps</text>
+<path d="M 344 166 L 394 166" fill="none" stroke="#506A83" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 384.0 172.0 L 394 166 L 384.0 160.0 Z" fill="#506A83" stroke="#506A83" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 704 166 L 754 166" fill="none" stroke="#506A83" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 744.0 172.0 L 754 166 L 744.0 160.0 Z" fill="#506A83" stroke="#506A83" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 910 211 L 910 232 L 191 232 L 191 254" fill="none" stroke="#506A83" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 185.0 244.0 L 191 254 L 197.0 244.0 Z" fill="#506A83" stroke="#506A83" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="40" y="260" width="300" height="86" rx="12" fill="#E6F0FF" stroke="none" stroke-width="1"/>
+<text x="60" y="295" fill="#1755AC" font-size="23" font-weight="700" text-anchor="start">Train</text>
+<text x="60" y="326" fill="#163854" font-size="19" font-weight="400" text-anchor="start">Fit three CNN-LSTM runs</text>
+<rect x="400" y="260" width="300" height="86" rx="12" fill="#E6F0FF" stroke="none" stroke-width="1"/>
+<text x="420" y="295" fill="#1755AC" font-size="23" font-weight="700" text-anchor="start">Development</text>
+<text x="420" y="326" fill="#163854" font-size="19" font-weight="400" text-anchor="start">Select an epoch per run</text>
+<rect x="760" y="260" width="300" height="86" rx="12" fill="#E6F0FF" stroke="none" stroke-width="1"/>
+<text x="780" y="295" fill="#1755AC" font-size="23" font-weight="700" text-anchor="start">Policy validation</text>
+<text x="780" y="326" fill="#163854" font-size="19" font-weight="400" text-anchor="start">Select candidate and cutoff</text>
+<path d="M 344 303 L 394 303" fill="none" stroke="#1755AC" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 384.0 309.0 L 394 303 L 384.0 297.0 Z" fill="#1755AC" stroke="#1755AC" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 704 303 L 754 303" fill="none" stroke="#1755AC" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 744.0 309.0 L 754 303 L 744.0 297.0 Z" fill="#1755AC" stroke="#1755AC" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 910 350 L 910 377" fill="none" stroke="#1755AC" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 904.0 367.0 L 910 377 L 916.0 367.0 Z" fill="#1755AC" stroke="#1755AC" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="40" y="382" width="1020" height="78" rx="12" fill="#102B46" stroke="none" stroke-width="1"/>
+<text x="62" y="430" fill="#FFFFFF" font-size="25" font-weight="700" text-anchor="start">Freeze C1 and its threshold</text>
+<text x="1037" y="430" fill="#FFFFFF" font-size="23" font-weight="600" text-anchor="end">Score ≥ 0.883524000644684</text>
+<path d="M 550 461 L 550 490" fill="none" stroke="#006B62" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 190 490 L 910 490" fill="none" stroke="#006B62" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 190 490 L 190 517" fill="none" stroke="#006B62" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 184.0 507.0 L 190 517 L 196.0 507.0 Z" fill="#006B62" stroke="#006B62" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="40" y="523" width="300" height="86" rx="12" fill="#DCF4ED" stroke="none" stroke-width="1"/>
+<text x="60" y="558" fill="#006B62" font-size="22" font-weight="700" text-anchor="start">Locked holdout</text>
+<text x="60" y="589" fill="#163854" font-size="19" font-weight="400" text-anchor="start">24,600 names  ·  one use</text>
+<path d="M 550 490 L 550 517" fill="none" stroke="#006B62" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 544.0 507.0 L 550 517 L 556.0 507.0 Z" fill="#006B62" stroke="#006B62" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="400" y="523" width="300" height="86" rx="12" fill="#DCF4ED" stroke="none" stroke-width="1"/>
+<text x="420" y="558" fill="#006B62" font-size="22" font-weight="700" text-anchor="start">Additional benchmark</text>
+<text x="420" y="589" fill="#163854" font-size="19" font-weight="400" text-anchor="start">20,000  ·  known families</text>
+<path d="M 910 490 L 910 517" fill="none" stroke="#006B62" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 904.0 507.0 L 910 517 L 916.0 507.0 Z" fill="#006B62" stroke="#006B62" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="760" y="523" width="300" height="86" rx="12" fill="#DCF4ED" stroke="none" stroke-width="1"/>
+<text x="780" y="558" fill="#006B62" font-size="22" font-weight="700" text-anchor="start">Monitoring integration</text>
+<text x="780" y="589" fill="#163854" font-size="19" font-weight="400" text-anchor="start">Apply the frozen policy</text>
+<text x="40" y="647" fill="#456078" font-size="21" font-weight="400" text-anchor="start">The holdout and the later benchmark supply no feedback to training or threshold selection.</text>
+</svg>

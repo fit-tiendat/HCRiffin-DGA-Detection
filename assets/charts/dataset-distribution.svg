@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 550" width="1100" height="550" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>332,214 names across four research splits</title>
+<desc>Training contains new generated names, a new non-DGA proxy cohort and replay. Each evaluation split has different rows.</desc>
+<rect x="0" y="0" width="1100" height="550" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="10" height="100" rx="0" fill="#006B62" stroke="none" stroke-width="1"/>
+<text x="40" y="36" fill="#006B62" font-size="18" font-weight="700" text-anchor="start">V3 DATASET    /    SPLIT SIZES</text>
+<text x="40" y="82" fill="#102B46" font-size="35" font-weight="700" text-anchor="start">332,214 names across four research splits</text>
+<text x="1060" y="36" fill="#456078" font-size="18" font-weight="700" text-anchor="end">HCRiffin    /    04</text>
+<text x="40" y="161" fill="#163854" font-size="23" font-weight="600" text-anchor="start">Training</text>
+<rect x="274" y="142" width="633" height="20" rx="10.0" fill="#DFE9F1" stroke="none" stroke-width="1"/>
+<rect x="274" y="142" width="633.0" height="20" rx="10.0" fill="#1755AC" stroke="none" stroke-width="1"/>
+<text x="1055" y="161" fill="#163854" font-size="25" font-weight="700" text-anchor="end">258,414</text>
+<text x="40" y="218" fill="#163854" font-size="23" font-weight="600" text-anchor="start">Development</text>
+<rect x="274" y="199" width="633" height="20" rx="10.0" fill="#DFE9F1" stroke="none" stroke-width="1"/>
+<rect x="274" y="199" width="60.259" height="20" rx="10.0" fill="#006B62" stroke="none" stroke-width="1"/>
+<text x="1055" y="218" fill="#163854" font-size="25" font-weight="700" text-anchor="end">24,600</text>
+<text x="40" y="275" fill="#163854" font-size="23" font-weight="600" text-anchor="start">Policy validation</text>
+<rect x="274" y="256" width="633" height="20" rx="10.0" fill="#DFE9F1" stroke="none" stroke-width="1"/>
+<rect x="274" y="256" width="60.259" height="20" rx="10.0" fill="#006B62" stroke="none" stroke-width="1"/>
+<text x="1055" y="275" fill="#163854" font-size="25" font-weight="700" text-anchor="end">24,600</text>
+<text x="40" y="332" fill="#163854" font-size="23" font-weight="600" text-anchor="start">Locked holdout</text>
+<rect x="274" y="313" width="633" height="20" rx="10.0" fill="#DFE9F1" stroke="none" stroke-width="1"/>
+<rect x="274" y="313" width="60.259" height="20" rx="10.0" fill="#006B62" stroke="none" stroke-width="1"/>
+<text x="1055" y="332" fill="#163854" font-size="25" font-weight="700" text-anchor="end">24,600</text>
+<path d="M 40 371 L 1060 371" fill="none" stroke="#CFDDE7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="40" y="409" fill="#456078" font-size="18" font-weight="700" text-anchor="start">TRAINING COMPOSITION</text>
+<rect x="40" y="435" width="187.46" height="46" rx="3" fill="#1755AC" stroke="none" stroke-width="1"/>
+<text x="134.73170958229815" y="466" fill="#FFFFFF" font-size="23" font-weight="700" text-anchor="middle">48,000</text>
+<text x="134.73170958229815" y="515" fill="#163854" font-size="21" font-weight="600" text-anchor="middle">New DGA</text>
+<rect x="229.46" y="435" width="187.46" height="46" rx="3" fill="#006B62" stroke="none" stroke-width="1"/>
+<text x="324.1951287468945" y="466" fill="#FFFFFF" font-size="23" font-weight="700" text-anchor="middle">48,000</text>
+<text x="324.1951287468945" y="515" fill="#163854" font-size="21" font-weight="600" text-anchor="middle">New proxy</text>
+<rect x="418.93" y="435" width="639.07" height="46" rx="3" fill="#102B46" stroke="none" stroke-width="1"/>
+<text x="739.4634191645963" y="466" fill="#FFFFFF" font-size="23" font-weight="700" text-anchor="middle">162,414</text>
+<text x="739.4634191645963" y="515" fill="#163854" font-size="21" font-weight="600" text-anchor="middle">Historical replay</text>
+</svg>

@@ -1,0 +1,6 @@
+{
+  "bundle.json": "44426d111eb87f9ca29cf5fe8c3f22247ab8f209da5f1160714c495a83fdaa12",
+  "candidate_model.h5": "918d5d14792a508033f0f22d1acc0ce35da1caba58aae0e28d85acf1ce51a1a2",
+  "encoder_source.py": "92705ef08c11c7c6283b7dad84ff87a9a3adce4dff86ed83dbee1c5eb23f9cd9",
+  "winner_freeze.json": "b057e0d59a8cb0173ebd6873dadfd9864fd4130ff19af0a29c5fa8c4a9cefd30"
+}

@@ -1,0 +1,217 @@
+{
+  "overall": {
+    "total": 20000,
+    "scored": 20000,
+    "coverage": 1.0,
+    "TP": 9203,
+    "FP": 94,
+    "FN": 797,
+    "TN": 9906,
+    "positive_denominator_scored": 10000,
+    "negative_denominator_scored": 10000,
+    "recall": 0.9203,
+    "fpr_proxy": 0.0094,
+    "precision": 0.9898892115736259,
+    "F1": 0.9538270197440016,
+    "recall_wilson95_conditional": [
+      0.9148290361875764,
+      0.9254481747820329
+    ],
+    "fpr_wilson95_conditional": [
+      0.007688088248246492,
+      0.011488690953061383
+    ]
+  },
+  "by_kind": {
+    "character": {
+      "total": 5000,
+      "scored": 5000,
+      "coverage": 1.0,
+      "TP": 4920,
+      "FP": 0,
+      "FN": 80,
+      "TN": 0,
+      "positive_denominator_scored": 5000,
+      "negative_denominator_scored": 0,
+      "recall": 0.984,
+      "fpr_proxy": null,
+      "precision": 1.0,
+      "F1": 0.9919354838709677,
+      "recall_wilson95_conditional": [
+        0.9801320395447466,
+        0.9871248249724383
+      ],
+      "fpr_wilson95_conditional": null
+    },
+    "dictionary": {
+      "total": 5000,
+      "scored": 5000,
+      "coverage": 1.0,
+      "TP": 4283,
+      "FP": 0,
+      "FN": 717,
+      "TN": 0,
+      "positive_denominator_scored": 5000,
+      "negative_denominator_scored": 0,
+      "recall": 0.8566,
+      "fpr_proxy": null,
+      "precision": 1.0,
+      "F1": 0.9227620381342239,
+      "recall_wilson95_conditional": [
+        0.8466114693560794,
+        0.8660410056167059
+      ],
+      "fpr_wilson95_conditional": null
+    },
+    "non_dga_proxy": {
+      "total": 10000,
+      "scored": 10000,
+      "coverage": 1.0,
+      "TP": 0,
+      "FP": 94,
+      "FN": 0,
+      "TN": 9906,
+      "positive_denominator_scored": 0,
+      "negative_denominator_scored": 10000,
+      "recall": null,
+      "fpr_proxy": 0.0094,
+      "precision": 0.0,
+      "F1": 0.0,
+      "recall_wilson95_conditional": null,
+      "fpr_wilson95_conditional": [
+        0.007688088248246492,
+        0.011488690953061383
+      ]
+    }
+  },
+  "by_source_variant": {
+    "alureon_dnschanger": {
+      "total": 2500,
+      "scored": 2500,
+      "coverage": 1.0,
+      "TP": 2443,
+      "FP": 0,
+      "FN": 57,
+      "TN": 0,
+      "positive_denominator_scored": 2500,
+      "negative_denominator_scored": 0,
+      "recall": 0.9772,
+      "fpr_proxy": null,
+      "precision": 1.0,
+      "F1": 0.9884685413716366,
+      "recall_wilson95_conditional": [
+        0.970575599475625,
+        0.9823601351710097
+      ],
+      "fpr_wilson95_conditional": null
+    },
+    "cryptolocker": {
+      "total": 2500,
+      "scored": 2500,
+      "coverage": 1.0,
+      "TP": 2477,
+      "FP": 0,
+      "FN": 23,
+      "TN": 0,
+      "positive_denominator_scored": 2500,
+      "negative_denominator_scored": 0,
+      "recall": 0.9908,
+      "fpr_proxy": null,
+      "precision": 1.0,
+      "F1": 0.9953787422141852,
+      "recall_wilson95_conditional": [
+        0.9862322896591932,
+        0.9938617140385612
+      ],
+      "fpr_wilson95_conditional": null
+    },
+    "gozi_gpl": {
+      "total": 1667,
+      "scored": 1667,
+      "coverage": 1.0,
+      "TP": 1615,
+      "FP": 0,
+      "FN": 52,
+      "TN": 0,
+      "positive_denominator_scored": 1667,
+      "negative_denominator_scored": 0,
+      "recall": 0.9688062387522496,
+      "fpr_proxy": null,
+      "precision": 1.0,
+      "F1": 0.9841560024375381,
+      "recall_wilson95_conditional": [
+        0.959323479469902,
+        0.9761333179112149
+      ],
+      "fpr_wilson95_conditional": null
+    },
+    "gozi_luther": {
+      "total": 1667,
+      "scored": 1667,
+      "coverage": 1.0,
+      "TP": 1429,
+      "FP": 0,
+      "FN": 238,
+      "TN": 0,
+      "positive_denominator_scored": 1667,
+      "negative_denominator_scored": 0,
+      "recall": 0.8572285542891421,
+      "fpr_proxy": null,
+      "precision": 1.0,
+      "F1": 0.9231266149870802,
+      "recall_wilson95_conditional": [
+        0.8396126546007193,
+        0.8732018339987114
+      ],
+      "fpr_wilson95_conditional": null
+    },
+    "gozi_rfc4343": {
+      "total": 1666,
+      "scored": 1666,
+      "coverage": 1.0,
+      "TP": 1239,
+      "FP": 0,
+      "FN": 427,
+      "TN": 0,
+      "positive_denominator_scored": 1666,
+      "negative_denominator_scored": 0,
+      "recall": 0.7436974789915967,
+      "fpr_proxy": null,
+      "precision": 1.0,
+      "F1": 0.8530120481927711,
+      "recall_wilson95_conditional": [
+        0.7221889469148194,
+        0.7640847623111243
+      ],
+      "fpr_wilson95_conditional": null
+    },
+    "tranco_8PXYV": {
+      "total": 10000,
+      "scored": 10000,
+      "coverage": 1.0,
+      "TP": 0,
+      "FP": 94,
+      "FN": 0,
+      "TN": 9906,
+      "positive_denominator_scored": 0,
+      "negative_denominator_scored": 10000,
+      "recall": null,
+      "fpr_proxy": 0.0094,
+      "precision": 0.0,
+      "F1": 0.0,
+      "recall_wilson95_conditional": null,
+      "fpr_wilson95_conditional": [
+        0.007688088248246492,
+        0.011488690953061383
+      ]
+    }
+  },
+  "limitations": [
+    "New vs inspected training/dev/policy/ledger only; full heldout string intersection unverified without fingerprint ledger",
+    "Seen families and reused wordlists; legacy pretraining unknown",
+    "Tranco snapshot proxy, stratified shape/rank design not enterprise prevalence",
+    "Wilson intervals conditional on Bernoulli interpretation; generator/seed/shared-source dependencies limit generalization",
+    "Macro CI uses group bootstrap, not a binomial interval",
+    "Precision/F1 conditional on artificial class mix; no model/threshold tuning"
+  ]
+}

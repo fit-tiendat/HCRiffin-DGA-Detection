@@ -1,0 +1,144 @@
+{
+  "session_id": "v3-learning-20261013-01",
+  "status": "FROZEN_FOR_USER_PRETRAIN_CHECK",
+  "training_started": false,
+  "deployment_allowed": false,
+  "v3_threshold": null,
+  "trainer_sha256": "6a7c03f2152cb785add364c33fa1fa611eb3cba01a37b5f499e475b76b0bdf66",
+  "data_directory": "dga-training/data/fresh-v3-20261012-02",
+  "source_directory": "dga-training/sources/fresh-v3-20261011-01",
+  "data_verification_report": "dga-training/evaluation/v3-data-verification-20261012-01.json",
+  "encoder_source": "Hcriffin-main_wDGAv1/Hcriffin-main/containers-data/DGA/predictDGA.py",
+  "v2_bundle": "dga-training/packages/candidate-v2/bundle.json",
+  "initializations": {
+    "legacy": {
+      "path": "Hcriffin-main_wDGAv1/Hcriffin-main/containers-data/DGA/trained_model_7_2_1.h5",
+      "sha256": "533bc07ffdcec8ce7d1f3b8b44104bfac3dc864fd097d110c200b9c13fc020cd"
+    },
+    "v2": {
+      "path": "dga-training/packages/candidate-v2/candidate_model.h5",
+      "sha256": "bbeb358871732a4bf285064774a2dc1496d5057a37c3e65776fa61a44e2456db"
+    }
+  },
+  "pinned_artifacts": [
+    {
+      "path": "dga-training/data/fresh-v3-20261012-02/manifest.json",
+      "sha256": "8b9fc552b662be3468dad3cc24ccc46b9d689172969c87a5a7ac587265cfa946"
+    },
+    {
+      "path": "dga-training/data/fresh-v3-20261012-02/checksums.json",
+      "sha256": "24da1c01dfa22a92d59e5c23a50eb4546b938c9a2d6d28d01d5e66dce96a01cd"
+    },
+    {
+      "path": "dga-training/data/fresh-v3-20261012-02/data_protocol.json",
+      "sha256": "601d01ea25a1c0efa09cc0e8889a4f8986261897775af0a8644417c1c5e0198b"
+    },
+    {
+      "path": "dga-training/data/fresh-v3-20261012-02/source_audit.json",
+      "sha256": "e3b923873171eeee96c42b209c5a766972a04af9fa3cb5e9619af75d06b4e6a7"
+    },
+    {
+      "path": "dga-training/evaluation/v3-data-verification-20261012-01.json",
+      "sha256": "3d46c3359b8ced5e794d81566821efe5238278c4feeccbe2413c671750856dbf"
+    },
+    {
+      "path": "dga-training/evaluation/v3-preparation-20261011-02/experiment_draft.json",
+      "sha256": "b9d7f5b52c57ecd343a8902e978f564915665629bf27e0c9abfa15a76c960262"
+    },
+    {
+      "path": "Hcriffin-main_wDGAv1/Hcriffin-main/containers-data/DGA/predictDGA.py",
+      "sha256": "92705ef08c11c7c6283b7dad84ff87a9a3adce4dff86ed83dbee1c5eb23f9cd9"
+    },
+    {
+      "path": "dga-training/packages/candidate-v2/bundle.json",
+      "sha256": "4b396c4052b9f922f72c8e3ec207eb888361ee8cd62d55bf3127db8734757984"
+    }
+  ],
+  "expected_versions": {
+    "python": "3.11.9",
+    "tensorflow": "2.13.1",
+    "keras": "2.13.1",
+    "numpy": "1.24.3",
+    "h5py": "3.8.0"
+  },
+  "training": {
+    "epochs_max": 15,
+    "batch_size": 128,
+    "patience": 3,
+    "seed": 20261015,
+    "optimizer": "Adam",
+    "loss": "binary_crossentropy",
+    "from_logits": false,
+    "monitor": "val_loss",
+    "min_delta": 0.0,
+    "device": "CPU",
+    "dev_recipe": "balanced_kinds",
+    "shuffle_train": true,
+    "fine_tuning": "all_layers",
+    "initial_optimizer_state_reused": false,
+    "deterministic_ops_requested": true,
+    "intra_op_threads": 4,
+    "inter_op_threads": 2,
+    "checkpoint_tie_break": "earliest_epoch",
+    "checkpoint_storage": "new file for every completed finite epoch",
+    "sample_weight_normalization": "N * target_family_mass / family_row_count; mean one",
+    "dev_kind_mass": {"non_dga_proxy": 0.5, "character": 0.25, "dictionary": 0.25},
+    "within_kind_allocation": "equal mass per family; family field identifies the pinned source variant"
+  },
+  "candidates": [
+    {
+      "id": "original_control",
+      "initialization": "legacy",
+      "learning_rate": 0.0001,
+      "train_recipe": "v2_variant_control",
+      "expected_train_kind_mass": {"non_dga_proxy": 0.5, "character": 0.1, "dictionary": 0.4}
+    },
+    {
+      "id": "original_balanced_kinds",
+      "initialization": "legacy",
+      "learning_rate": 0.0001,
+      "train_recipe": "balanced_kinds",
+      "expected_train_kind_mass": {"non_dga_proxy": 0.5, "character": 0.25, "dictionary": 0.25}
+    },
+    {
+      "id": "v2_balanced_kinds",
+      "initialization": "v2",
+      "learning_rate": 0.00005,
+      "train_recipe": "balanced_kinds",
+      "expected_train_kind_mass": {"non_dga_proxy": 0.5, "character": 0.25, "dictionary": 0.25}
+    }
+  ],
+  "split_roles": {
+    "train": "fit only; permitted historical V2 TRAIN replay plus fresh rows",
+    "dev": "common weighted loss for checkpoint/early stopping; no threshold selection",
+    "policy_validation": "later candidate/threshold selection on unweighted counts; trainer does not open it",
+    "locked_holdout": "later evaluation of the frozen winner only; trainer does not open it"
+  },
+  "baseline_thresholds": {"legacy": 0.5, "v2": 0.9293439388275148},
+  "future_policy_gates": {
+    "non_dga_proxy_fpr_max": 0.01,
+    "character_recall_min": "legacy at 0.5 on the SAME fresh policy-validation set",
+    "dictionary_micro_and_macro_min": "V2 at its frozen threshold on the SAME fresh policy-validation set",
+    "ranking": "highest dictionary macro recall, then micro, lower FPR, candidate ID",
+    "no_eligible_candidate": "STOP and report failure; do not relax gates",
+    "threshold": "select from policy-validation data; persist exact float64; compare >=",
+    "evaluation_code_ready": false
+  },
+  "holdout_freeze_required": [
+    "source/split hashes", "winner checkpoint hash", "encoder hash",
+    "exact float64 threshold", "comparison >=", "selection code hash", "predeclared cohorts"
+  ],
+  "limitations": [
+    "Original wordlists are reused; unseen-word and unseen-family generalization are not established",
+    "No fresh Matsnu/Rovnix cohorts; those families occur only in historical TRAIN replay",
+    "Negative examples come from one Tranco snapshot; they are not temporally independent",
+    "Tranco is a non-DGA proxy, not evidence of safe websites",
+    "Gozi future-date inputs are offline generator parameters, not observed future traffic",
+    "Legacy pretraining and historical seed/time metadata remain unknown",
+    "Old validation/test/diagnostics and discussed domains are regression only, not V3 selection data",
+    "Encoder SCORE_THRESHOLD 0.5 is inherited legacy metadata, not a V3 threshold",
+    "Scores are not assumed to be calibrated probabilities",
+    "One seed and FPR point estimate <=1% do not establish stability or enterprise FPR guarantees",
+    "No deployment is authorized in this learning session"
+  ]
+}

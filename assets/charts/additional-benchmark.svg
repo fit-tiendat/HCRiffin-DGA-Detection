@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 594" width="1100" height="594" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>Gozi variants differed sharply in recall</title>
+<desc>Known-family benchmark. Dictionary positives are exclusively Gozi. This experiment is separate from the locked holdout.</desc>
+<rect x="0" y="0" width="1100" height="594" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="10" height="100" rx="0" fill="#006B62" stroke="none" stroke-width="1"/>
+<text x="40" y="36" fill="#006B62" font-size="18" font-weight="700" text-anchor="start">ADDITIONAL BENCHMARK    /    20,000 NAMES</text>
+<text x="40" y="82" fill="#102B46" font-size="35" font-weight="700" text-anchor="start">Gozi variants differed sharply in recall</text>
+<text x="1060" y="36" fill="#456078" font-size="18" font-weight="700" text-anchor="end">HCRiffin    /    09</text>
+<text x="40" y="144" fill="#456078" font-size="22" font-weight="600" text-anchor="start">Character recall</text>
+<text x="40" y="193" fill="#102B46" font-size="34" font-weight="700" text-anchor="start">98.40%</text>
+<text x="389" y="144" fill="#456078" font-size="22" font-weight="600" text-anchor="start">Dictionary recall</text>
+<text x="389" y="193" fill="#102B46" font-size="34" font-weight="700" text-anchor="start">85.66%</text>
+<text x="738" y="144" fill="#456078" font-size="22" font-weight="600" text-anchor="start">Proxy FPR</text>
+<text x="738" y="193" fill="#102B46" font-size="34" font-weight="700" text-anchor="start">0.94%</text>
+<path d="M 40 221 L 1060 221" fill="none" stroke="#CFDDE7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="40" y="266" fill="#456078" font-size="18" font-weight="700" text-anchor="start">GOZI RECALL   /   0–100%</text>
+<text x="923" y="266" fill="#456078" font-size="18" font-weight="700" text-anchor="start">MISSES</text>
+<text x="40" y="320" fill="#163854" font-size="23" font-weight="700" text-anchor="start">GPL</text>
+<rect x="215" y="303" width="532" height="18" rx="9.0" fill="#DFE9F1" stroke="none" stroke-width="1"/>
+<rect x="215" y="303" width="515.405" height="18" rx="9.0" fill="#1755AC" stroke="none" stroke-width="1"/>
+<text x="780" y="320" fill="#1755AC" font-size="23" font-weight="700" text-anchor="start">96.88%</text>
+<text x="984" y="320" fill="#102B46" font-size="23" font-weight="700" text-anchor="end">52</text>
+<text x="40" y="379" fill="#163854" font-size="23" font-weight="700" text-anchor="start">Luther</text>
+<rect x="215" y="362" width="532" height="18" rx="9.0" fill="#DFE9F1" stroke="none" stroke-width="1"/>
+<rect x="215" y="362" width="456.046" height="18" rx="9.0" fill="#1755AC" stroke="none" stroke-width="1"/>
+<text x="780" y="379" fill="#1755AC" font-size="23" font-weight="700" text-anchor="start">85.72%</text>
+<text x="984" y="379" fill="#102B46" font-size="23" font-weight="700" text-anchor="end">238</text>
+<text x="40" y="438" fill="#163854" font-size="23" font-weight="700" text-anchor="start">RFC4343</text>
+<rect x="215" y="421" width="532" height="18" rx="9.0" fill="#DFE9F1" stroke="none" stroke-width="1"/>
+<rect x="215" y="421" width="395.647" height="18" rx="9.0" fill="#006B62" stroke="none" stroke-width="1"/>
+<text x="780" y="438" fill="#006B62" font-size="23" font-weight="700" text-anchor="start">74.37%</text>
+<text x="984" y="438" fill="#102B46" font-size="23" font-weight="700" text-anchor="end">427</text>
+<path d="M 40 468 L 1060 468" fill="none" stroke="#CFDDE7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="40" y="511" fill="#163854" font-size="22" font-weight="700" text-anchor="start">TN  9,906   ·   FP  94   ·   FN  797   ·   TP  9,203</text>
+<text x="40" y="557" fill="#456078" font-size="20" font-weight="400" text-anchor="start">RFC4343 accounted for 427 of 717 dictionary misses. This test used known families and reused wordlists.</text>
+</svg>

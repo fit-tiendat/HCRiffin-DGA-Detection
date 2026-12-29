@@ -1,0 +1,194 @@
+{
+  "original_balanced_kinds": {
+    "legacy": {
+      "all": {
+        "baseline_wrong_candidate_right": 5744,
+        "baseline_right_candidate_wrong": 133,
+        "both_correct": 17826,
+        "both_wrong": 897,
+        "support": 24600
+      },
+      "non_dga_proxy": {
+        "baseline_wrong_candidate_right": 218,
+        "baseline_right_candidate_wrong": 107,
+        "both_correct": 14634,
+        "both_wrong": 41,
+        "support": 15000
+      },
+      "character": {
+        "baseline_wrong_candidate_right": 40,
+        "baseline_right_candidate_wrong": 13,
+        "both_correct": 2320,
+        "both_wrong": 27,
+        "support": 2400
+      },
+      "dictionary": {
+        "baseline_wrong_candidate_right": 5486,
+        "baseline_right_candidate_wrong": 13,
+        "both_correct": 872,
+        "both_wrong": 829,
+        "support": 7200
+      },
+      "by_family": {
+        "cryptolocker": {
+          "baseline_wrong_candidate_right": 7,
+          "baseline_right_candidate_wrong": 10,
+          "both_correct": 1180,
+          "both_wrong": 3,
+          "support": 1200
+        },
+        "tranco": {
+          "baseline_wrong_candidate_right": 218,
+          "baseline_right_candidate_wrong": 107,
+          "both_correct": 14634,
+          "both_wrong": 41,
+          "support": 15000
+        },
+        "suppobox_2": {
+          "baseline_wrong_candidate_right": 1058,
+          "baseline_right_candidate_wrong": 0,
+          "both_correct": 8,
+          "both_wrong": 134,
+          "support": 1200
+        },
+        "gozi_gpl": {
+          "baseline_wrong_candidate_right": 1078,
+          "baseline_right_candidate_wrong": 0,
+          "both_correct": 93,
+          "both_wrong": 29,
+          "support": 1200
+        },
+        "suppobox_1": {
+          "baseline_wrong_candidate_right": 978,
+          "baseline_right_candidate_wrong": 0,
+          "both_correct": 34,
+          "both_wrong": 188,
+          "support": 1200
+        },
+        "gozi_rfc4343": {
+          "baseline_wrong_candidate_right": 720,
+          "baseline_right_candidate_wrong": 0,
+          "both_correct": 166,
+          "both_wrong": 314,
+          "support": 1200
+        },
+        "gozi_luther": {
+          "baseline_wrong_candidate_right": 501,
+          "baseline_right_candidate_wrong": 13,
+          "both_correct": 536,
+          "both_wrong": 150,
+          "support": 1200
+        },
+        "suppobox_3": {
+          "baseline_wrong_candidate_right": 1151,
+          "baseline_right_candidate_wrong": 0,
+          "both_correct": 35,
+          "both_wrong": 14,
+          "support": 1200
+        },
+        "alureon": {
+          "baseline_wrong_candidate_right": 33,
+          "baseline_right_candidate_wrong": 3,
+          "both_correct": 1140,
+          "both_wrong": 24,
+          "support": 1200
+        }
+      }
+    },
+    "v2": {
+      "all": {
+        "baseline_wrong_candidate_right": 537,
+        "baseline_right_candidate_wrong": 277,
+        "both_correct": 23033,
+        "both_wrong": 753,
+        "support": 24600
+      },
+      "non_dga_proxy": {
+        "baseline_wrong_candidate_right": 94,
+        "baseline_right_candidate_wrong": 40,
+        "both_correct": 14758,
+        "both_wrong": 108,
+        "support": 15000
+      },
+      "character": {
+        "baseline_wrong_candidate_right": 63,
+        "baseline_right_candidate_wrong": 5,
+        "both_correct": 2297,
+        "both_wrong": 35,
+        "support": 2400
+      },
+      "dictionary": {
+        "baseline_wrong_candidate_right": 380,
+        "baseline_right_candidate_wrong": 232,
+        "both_correct": 5978,
+        "both_wrong": 610,
+        "support": 7200
+      },
+      "by_family": {
+        "cryptolocker": {
+          "baseline_wrong_candidate_right": 21,
+          "baseline_right_candidate_wrong": 3,
+          "both_correct": 1166,
+          "both_wrong": 10,
+          "support": 1200
+        },
+        "tranco": {
+          "baseline_wrong_candidate_right": 94,
+          "baseline_right_candidate_wrong": 40,
+          "both_correct": 14758,
+          "both_wrong": 108,
+          "support": 15000
+        },
+        "suppobox_2": {
+          "baseline_wrong_candidate_right": 196,
+          "baseline_right_candidate_wrong": 24,
+          "both_correct": 870,
+          "both_wrong": 110,
+          "support": 1200
+        },
+        "gozi_gpl": {
+          "baseline_wrong_candidate_right": 5,
+          "baseline_right_candidate_wrong": 8,
+          "both_correct": 1166,
+          "both_wrong": 21,
+          "support": 1200
+        },
+        "suppobox_1": {
+          "baseline_wrong_candidate_right": 84,
+          "baseline_right_candidate_wrong": 47,
+          "both_correct": 928,
+          "both_wrong": 141,
+          "support": 1200
+        },
+        "gozi_rfc4343": {
+          "baseline_wrong_candidate_right": 21,
+          "baseline_right_candidate_wrong": 78,
+          "both_correct": 865,
+          "both_wrong": 236,
+          "support": 1200
+        },
+        "gozi_luther": {
+          "baseline_wrong_candidate_right": 19,
+          "baseline_right_candidate_wrong": 70,
+          "both_correct": 1018,
+          "both_wrong": 93,
+          "support": 1200
+        },
+        "suppobox_3": {
+          "baseline_wrong_candidate_right": 55,
+          "baseline_right_candidate_wrong": 5,
+          "both_correct": 1131,
+          "both_wrong": 9,
+          "support": 1200
+        },
+        "alureon": {
+          "baseline_wrong_candidate_right": 42,
+          "baseline_right_candidate_wrong": 2,
+          "both_correct": 1131,
+          "both_wrong": 25,
+          "support": 1200
+        }
+      }
+    }
+  }
+}

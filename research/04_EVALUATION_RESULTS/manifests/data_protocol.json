@@ -1,0 +1,25 @@
+{
+  "seed": 20261015,
+  "psl_includes_private": true,
+  "fresh_positive_cap_per_family": {
+    "train": 6000,
+    "dev": 1200,
+    "policy_validation": 1200,
+    "locked_holdout": 1200
+  },
+  "evaluation_negative_rows": 15000,
+  "train_negatives": "same count as fresh positive train rows",
+  "positive_groups": {
+    "suppobox": "canonical mod32768 state blocks of 85, hash 70/10/10/10",
+    "gozi": "real floor-days/divisor bucket; train 2015-2022, dev 2023-2024, policy 2025-2026, holdout 2027-2028",
+    "alureon": "15000 predeclared u32 seeds, 5 outputs/seed; group hash 70/10/10/10",
+    "cryptolocker": "2026 daily groups; train Jan-Aug, dev Sep, policy Oct-Nov, holdout Dec"
+  },
+  "negative_groups": "PSL registrable domain hash 70/10/10/10, stratified over five rank bands",
+  "legacy_replay": "V2 train only, minus known evaluated/quarantine/manual groups including PSL aliases",
+  "selection": "deterministic SHA-256 order, no inference or scores",
+  "minimum_eval_each_family": 500,
+  "minimum_eval_negatives": 15000,
+  "training_started": false,
+  "deployment_allowed": false
+}

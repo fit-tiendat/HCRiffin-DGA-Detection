@@ -1,0 +1,25 @@
+{
+  "schema": "hcriffin_v3_parity_bundle_v1",
+  "candidate_id": "original_balanced_kinds",
+  "model_version": "v3-original_balanced_kinds",
+  "hashes": {
+    "model": "918d5d14792a508033f0f22d1acc0ce35da1caba58aae0e28d85acf1ce51a1a2",
+    "encoder_source": "92705ef08c11c7c6283b7dad84ff87a9a3adce4dff86ed83dbee1c5eb23f9cd9",
+    "freeze": "b057e0d59a8cb0173ebd6873dadfd9864fd4130ff19af0a29c5fa8c4a9cefd30"
+  },
+  "encoder_constants_sha256": "e141d56f74641ec77f4b44ec2615428dc3213c7fdfb2d860e0a6e18e7268753a",
+  "threshold": 0.883524000644684,
+  "threshold_hex": "0x1.c45d420000001p-1",
+  "comparison": ">=",
+  "input_dtype": "int32",
+  "input_length": 82,
+  "padding": "zero right-padding",
+  "score_dtype": "float64",
+  "native_model_output_dtype": "float32",
+  "reference_sha256": "150592ef179d6ffb558cd831d6d50464fd2a5e9d179aef5c2fe966dba3d2d8a0",
+  "created_utc": "2026-10-15T08:11:58.227988+00:00",
+  "preparation_only": true,
+  "shadow_deployed": false,
+  "model_inference_run_by_preparer": false,
+  "metadata_note": "New packaging manifest; original freeze/history unchanged. No model execution authorized by preparation."
+}

@@ -1,0 +1,7 @@
+source_variant,total,scored,TP,FN,FP,TN,positive_denominator_scored,negative_denominator_scored,recall,fpr_proxy
+alureon_dnschanger,2500,2500,2443,57,0,0,2500,0,0.9772,
+cryptolocker,2500,2500,2477,23,0,0,2500,0,0.9908,
+gozi_gpl,1667,1667,1615,52,0,0,1667,0,0.9688062387522496,
+gozi_luther,1667,1667,1429,238,0,0,1667,0,0.8572285542891421,
+gozi_rfc4343,1666,1666,1239,427,0,0,1666,0,0.7436974789915967,
+tranco_8PXYV,10000,10000,0,0,94,9906,0,10000,,0.0094

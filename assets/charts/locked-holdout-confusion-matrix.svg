@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 593" width="1100" height="593" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>Confusion matrix for 24,600 held-out names</title>
+<desc>Rows are actual labels. Columns are predicted labels. Each rate divides the cell by its row total.</desc>
+<rect x="0" y="0" width="1100" height="593" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="10" height="100" rx="0" fill="#006B62" stroke="none" stroke-width="1"/>
+<text x="40" y="36" fill="#006B62" font-size="18" font-weight="700" text-anchor="start">LOCKED HOLDOUT    /    V3 C1 ONLY</text>
+<text x="40" y="82" fill="#102B46" font-size="35" font-weight="700" text-anchor="start">Confusion matrix for 24,600 held-out names</text>
+<text x="1060" y="36" fill="#456078" font-size="18" font-weight="700" text-anchor="end">HCRiffin    /    08</text>
+<text x="40" y="143" fill="#456078" font-size="18" font-weight="700" text-anchor="start">ACTUAL LABEL</text>
+<text x="508" y="143" fill="#163854" font-size="22" font-weight="700" text-anchor="middle">Predicted non-DGA</text>
+<text x="878" y="143" fill="#163854" font-size="22" font-weight="700" text-anchor="middle">Predicted DGA</text>
+<text x="40" y="222" fill="#102B46" font-size="24" font-weight="700" text-anchor="start">Non-DGA proxy</text>
+<text x="40" y="256" fill="#456078" font-size="21" font-weight="400" text-anchor="start">15,000 names</text>
+<rect x="330" y="165" width="355" height="123" rx="10" fill="#DCF4ED" stroke="none" stroke-width="1"/>
+<text x="508" y="220" fill="#006B62" font-size="37" font-weight="700" text-anchor="middle">14,870</text>
+<text x="508" y="259" fill="#006B62" font-size="20" font-weight="600" text-anchor="middle">TN   /   99.13% of row</text>
+<rect x="700" y="165" width="355" height="123" rx="10" fill="#EFF5FA" stroke="none" stroke-width="1"/>
+<text x="878" y="220" fill="#163854" font-size="37" font-weight="700" text-anchor="middle">130</text>
+<text x="878" y="259" fill="#163854" font-size="20" font-weight="600" text-anchor="middle">FP   /   0.87% of row</text>
+<text x="40" y="355" fill="#102B46" font-size="24" font-weight="700" text-anchor="start">DGA</text>
+<text x="40" y="389" fill="#456078" font-size="21" font-weight="400" text-anchor="start">9,600 names</text>
+<rect x="330" y="298" width="355" height="123" rx="10" fill="#EFF5FA" stroke="none" stroke-width="1"/>
+<text x="508" y="353" fill="#163854" font-size="37" font-weight="700" text-anchor="middle">903</text>
+<text x="508" y="392" fill="#163854" font-size="20" font-weight="600" text-anchor="middle">FN   /   9.41% of row</text>
+<rect x="700" y="298" width="355" height="123" rx="10" fill="#DCF4ED" stroke="none" stroke-width="1"/>
+<text x="878" y="353" fill="#006B62" font-size="37" font-weight="700" text-anchor="middle">8,697</text>
+<text x="878" y="392" fill="#006B62" font-size="20" font-weight="600" text-anchor="middle">TP   /   90.59% of row</text>
+<path d="M 40 448 L 1060 448" fill="none" stroke="#CFDDE7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="40" y="495" fill="#456078" font-size="21" font-weight="600" text-anchor="start">Character recall</text>
+<text x="40" y="551" fill="#102B46" font-size="34" font-weight="700" text-anchor="start">98.2917%</text>
+<text x="375" y="495" fill="#456078" font-size="21" font-weight="600" text-anchor="start">Dictionary micro recall</text>
+<text x="375" y="551" fill="#102B46" font-size="34" font-weight="700" text-anchor="start">88.0278%</text>
+<text x="785" y="495" fill="#456078" font-size="21" font-weight="600" text-anchor="start">Proxy FPR</text>
+<text x="785" y="551" fill="#102B46" font-size="34" font-weight="700" text-anchor="start">0.8667%</text>
+</svg>

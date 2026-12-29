@@ -1,0 +1,270 @@
+{
+  "status": "HOLDOUT_EVALUATION_COMPLETED_FROZEN_WINNER",
+  "completed_utc": "2026-10-14T14:03:07.532371+00:00",
+  "candidate_id": "original_balanced_kinds",
+  "checkpoint_sha256": "918d5d14792a508033f0f22d1acc0ce35da1caba58aae0e28d85acf1ce51a1a2",
+  "encoder_sha256": "e141d56f74641ec77f4b44ec2615428dc3213c7fdfb2d860e0a6e18e7268753a",
+  "threshold": 0.883524000644684,
+  "threshold_hex": "0x1.c45d420000001p-1",
+  "comparison": ">=",
+  "score_dtype": "float64",
+  "threshold_dtype": "float64",
+  "rows": 24600,
+  "metrics": {
+    "threshold": 0.883524000644684,
+    "threshold_hex": "0x1.c45d420000001p-1",
+    "confusion_matrix": {
+      "true_negative": 14870,
+      "false_positive": 130,
+      "false_negative": 903,
+      "true_positive": 8697
+    },
+    "non_dga_proxy": {
+      "support": 15000,
+      "false_positive": 130,
+      "fpr": 0.008666666666666666,
+      "ci95": [
+        0.007303996130864904,
+        0.01028093100561739
+      ]
+    },
+    "character": {
+      "support": 2400,
+      "true_positive": 2359,
+      "recall": 0.9829166666666667,
+      "ci95": [
+        0.9769076518627232,
+        0.9873822315213469
+      ]
+    },
+    "dictionary": {
+      "support": 7200,
+      "true_positive": 6338,
+      "micro_recall": 0.8802777777777778,
+      "macro_recall": 0.8802777777777778,
+      "macro_exact": {
+        "numerator": 3169,
+        "denominator": 3600
+      },
+      "micro_ci95": [
+        0.8725756703579416,
+        0.8875743178535495
+      ],
+      "macro_ci95": null,
+      "macro_ci_note": "Mean of source-variant recalls; no binomial CI invented for the macro statistic"
+    },
+    "by_family": {
+      "alureon": {
+        "label": 1,
+        "kind": "character",
+        "support": 1200,
+        "true_positive": 1169,
+        "false_negative": 31,
+        "recall": 0.9741666666666666,
+        "ci95": [
+          0.9635654763400676,
+          0.9817417247550053
+        ]
+      },
+      "cryptolocker": {
+        "label": 1,
+        "kind": "character",
+        "support": 1200,
+        "true_positive": 1190,
+        "false_negative": 10,
+        "recall": 0.9916666666666667,
+        "ci95": [
+          0.9847282563176801,
+          0.9954672597562971
+        ]
+      },
+      "gozi_gpl": {
+        "label": 1,
+        "kind": "dictionary",
+        "support": 1200,
+        "true_positive": 1170,
+        "false_negative": 30,
+        "recall": 0.975,
+        "ci95": [
+          0.9645356400225766,
+          0.982432909404825
+        ]
+      },
+      "gozi_luther": {
+        "label": 1,
+        "kind": "dictionary",
+        "support": 1200,
+        "true_positive": 1021,
+        "false_negative": 179,
+        "recall": 0.8508333333333333,
+        "ci95": [
+          0.8295583719606348,
+          0.8698692759497795
+        ]
+      },
+      "gozi_rfc4343": {
+        "label": 1,
+        "kind": "dictionary",
+        "support": 1200,
+        "true_positive": 887,
+        "false_negative": 313,
+        "recall": 0.7391666666666666,
+        "ci95": [
+          0.7135880641646704,
+          0.7632189072136879
+        ]
+      },
+      "suppobox_1": {
+        "label": 1,
+        "kind": "dictionary",
+        "support": 1200,
+        "true_positive": 1006,
+        "false_negative": 194,
+        "recall": 0.8383333333333334,
+        "ci95": [
+          0.816429598808171,
+          0.8580778241173118
+        ]
+      },
+      "suppobox_2": {
+        "label": 1,
+        "kind": "dictionary",
+        "support": 1200,
+        "true_positive": 1070,
+        "false_negative": 130,
+        "recall": 0.8916666666666667,
+        "ci95": [
+          0.8728156133744084,
+          0.9080181028201159
+        ]
+      },
+      "suppobox_3": {
+        "label": 1,
+        "kind": "dictionary",
+        "support": 1200,
+        "true_positive": 1184,
+        "false_negative": 16,
+        "recall": 0.9866666666666667,
+        "ci95": [
+          0.9784510521095886,
+          0.991776373970416
+        ]
+      },
+      "tranco": {
+        "label": 0,
+        "kind": "non_dga_proxy",
+        "support": 15000,
+        "false_positive": 130,
+        "true_negative": 14870,
+        "fpr": 0.008666666666666666,
+        "ci95": [
+          0.007303996130864904,
+          0.01028093100561739
+        ]
+      }
+    },
+    "by_rank_band": {
+      "1": {
+        "support": 3000,
+        "false_positive": 29,
+        "fpr": 0.009666666666666667,
+        "ci95": [
+          0.0067390263076782565,
+          0.013848431342291408
+        ]
+      },
+      "2": {
+        "support": 3000,
+        "false_positive": 26,
+        "fpr": 0.008666666666666666,
+        "ci95": [
+          0.005921269051362266,
+          0.012668746296058048
+        ]
+      },
+      "3": {
+        "support": 3000,
+        "false_positive": 22,
+        "fpr": 0.007333333333333333,
+        "ci95": [
+          0.004847868521937734,
+          0.011078890422083449
+        ]
+      },
+      "4": {
+        "support": 3000,
+        "false_positive": 28,
+        "fpr": 0.009333333333333334,
+        "ci95": [
+          0.0064653588228406,
+          0.01345628472627928
+        ]
+      },
+      "5": {
+        "support": 3000,
+        "false_positive": 25,
+        "fpr": 0.008333333333333333,
+        "ci95": [
+          0.005650966062941269,
+          0.012273235183629263
+        ]
+      }
+    },
+    "ci_method": "nominal two-sided Wilson 95%; grouping/dependence and policy selection are not adjusted"
+  },
+  "fpr_point_estimate_le_one_percent": true,
+  "policy_recall_gates_applied_to_holdout": false,
+  "baseline_models_scored_on_holdout": false,
+  "winner_freeze_sha256": "b057e0d59a8cb0173ebd6873dadfd9864fd4130ff19af0a29c5fa8c4a9cefd30",
+  "holdout_sha256": "291bf48c424c0213dcf34470c69010488efa4231332cc9fa2760f535afe09478",
+  "record_identity_sha256": "bf5479a4d62b050adc6600f3b56165426ce19845115699c8465310ffb85522a6",
+  "protocol_sha256": "ab9addf7b253c85437ddb9e2b1fa9558654ad82f2eb12ae7f3b79981922d8f2f",
+  "evaluator_sha256": "feec5c714999b8f50e40b54a38c6a0b0a5541ce41d26f8afd2e8cf0da496e1d6",
+  "helper_sha256": "15ee32947a0b60b4b4e180e769885b8c4726f33b993a0b9792b558f732fed2c1",
+  "versions": {
+    "python": "3.11.9",
+    "tensorflow": "2.13.1",
+    "keras": "2.13.1",
+    "numpy": "1.24.3",
+    "h5py": "3.8.0"
+  },
+  "holdout_access_committed": true,
+  "holdout_records_opened": true,
+  "inference_performed": true,
+  "fit_performed": false,
+  "threshold_selected": false,
+  "candidate_selected": false,
+  "deployed": false,
+  "seconds": 17.92318990000058,
+  "limitations": [
+    "Original wordlists are reused; unseen-word and unseen-family generalization are not established",
+    "No fresh Matsnu/Rovnix cohorts; those families occur only in historical TRAIN replay",
+    "Negative examples come from one Tranco snapshot; they are not temporally independent",
+    "Tranco is a non-DGA proxy, not evidence of safe websites",
+    "Gozi future-date inputs are offline generator parameters, not observed future traffic",
+    "Legacy pretraining and historical seed/time metadata remain unknown",
+    "Old validation/test/diagnostics and discussed domains are regression only, not V3 selection data",
+    "Encoder SCORE_THRESHOLD 0.5 is inherited legacy metadata, not a V3 threshold",
+    "Scores are not assumed to be calibrated probabilities",
+    "One seed and FPR point estimate <=1% do not establish stability or enterprise FPR guarantees",
+    "No deployment is authorized in this learning session",
+    "Policy-validation metrics are used for selection and are not independent final evidence",
+    "Wilson intervals do not adjust generator grouping, dependence or threshold selection",
+    "Dictionary macro and micro are equal on the current six equally sized source-variant cohorts; variants are not independent malware families",
+    "Downstream scoring must cast to float64 before >= to preserve nextafter threshold cuts",
+    "Only the winner is scored on holdout; no same-holdout baseline recall comparisons are claimed.",
+    "Policy baseline recall gates are not applied to a different holdout cohort.",
+    "A completed holdout run does not imply every quality target is met; preserve observed results even if unfavorable.",
+    "No candidate/checkpoint/threshold may be changed using the opened holdout.",
+    "Check-only validates declared holdout metadata but deliberately does not read or hash holdout bytes.",
+    "Known generation groups are provenance units, not proof of independent observations."
+  ],
+  "artifact_sha256": {
+    "freeze_snapshot.json": "b057e0d59a8cb0173ebd6873dadfd9864fd4130ff19af0a29c5fa8c4a9cefd30",
+    "holdout_metrics.json": "e1ae9b31624228ee21e655d5ed447dd173b0ae0441dca9f3306d65a665b8267d",
+    "holdout_scores.jsonl": "d92eef4996196ed1374d88a66fba865bf387e2bafca668944b4fa5ec2a53e6fa",
+    "input_check.json": "92b87c6c643a860b45ea47a3367ab9361d2285e6163e639e7d2339968faee3ca",
+    "protocol_snapshot.json": "645ad1bbb02161de3bf29ee02b0545124524c691fe96a6993ac9749d1ab21e16"
+  },
+  "access_marker_sha256": "075afe3a055d03a3f18fe491a7ce58412a5bf84c0d1b083439896d69d27f7613"
+}
